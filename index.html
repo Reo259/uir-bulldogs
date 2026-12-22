@@ -1,53 +1,40 @@
-<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>UIR BULLDOGS • Playbook offensif</title>
+<!doctype html><html lang=fr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>UIR BULLDOGS · Playbook 5v5</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:18px;background:#f1f3ef;color:#112d38;font:16px/1.5 system-ui}header,nav,.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1,h2,h3,p{margin:6px 0 12px}h1{letter-spacing:-1px}small,b,h3{color:#006857}small{font-weight:800;letter-spacing:1px}button,select{cursor:pointer;background:white;color:inherit;font:inherit;border:1px solid #c8d6d3;padding:8px 12px;border-radius:9px}.on,button:hover{background:#103642;color:white}main{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}article,section{background:white;padding:17px;border-radius:16px}article{align-self:start;position:sticky;top:6px}svg{width:100%;display:block;border-radius:10px;background:#0d3640;margin:10px 0}input{width:100%;accent-color:#008471}section{margin-top:12px}main section{margin:0}summary{font-size:19px;font-weight:bold;cursor:pointer}td,th{text-align:left;padding:6px;border-bottom:1px solid #ddd}table{width:100%;font-size:14px}aside{background:#e4f6eb;padding:12px;border-radius:8px;margin:10px 0}#key{font-size:14px}#notes{font-size:15px}nav button{padding:6px 11px;font-weight:bold} @media(max-width:780px){main{display:block}article{position:static}body{padding:8px}section,article{padding:11px}td,th{padding:3px}}@media print{nav,.bar,input,button,select{display:none}article{position:static}svg{print-color-adjust:exact}main{display:grid}section{break-inside:avoid}}
-button,select{touch-action:manipulation}#field{aspect-ratio:550/465}#seek{height:32px;margin:0}#def.on{background:#9f2853}article,section{min-width:0}html:not(.live) #fallback{display:block}html:not(.live) main,html:not(.live) nav,html:not(.live) #plan,html:not(.live) #plan~section,html:not(.live) header button{display:none}.live #fallback{display:none}
-@media(max-width:780px){
-body{padding:8px 8px calc(18px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
-h1{font-size:21px;margin:0}header button{font-size:13px;padding:5px}header{margin-bottom:10px}
-nav{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}nav button{padding:0;min-width:0}button,select{min-height:44px;font-size:16px;padding:6px;max-width:100%}#pick{flex:1;min-width:0}
-main{margin-top:8px}article{padding:8px}#notes{margin-top:10px}.bar{gap:5px;justify-content:space-between}
-#time{font-size:13px}#info{min-height:40px}svg{margin:4px 0}#key{font-size:13px}table{font-size:12px}td button{font-size:13px}th{overflow-wrap:anywhere}#def{font-size:14px}#target{font-size:13px}
-}
-@media(max-width:365px){.bar button,.bar select{padding:4px}#def{font-size:13px}#target{font-size:0}#time{width:100%;text-align:center}}
-@media (orientation:landscape) and (min-width:640px) and (max-height:530px){
-main{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;margin-top:6px}article{position:static;padding:8px}#notes{margin:0}nav{display:flex;gap:4px}nav button{flex:1;padding:3px}#field{max-height:65svh}body{padding-inline:max(10px,env(safe-area-inset-left))}#pick{min-width:0;flex:1}.bar{gap:4px}button,select{padding:6px}}
 
-#match{padding:12px 16px;background:#fff;border-radius:14px;margin:12px 0;font-size:15px}
-#cover{font-weight:700;max-width:100%;color:#103642}
-#match label{font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#tip{margin:6px 0}#rec{display:flex;gap:8px;flex-wrap:wrap}
-#rec button{font-weight:650;font-size:14px;background:#e6f5ed;color:#07594d;border-color:#b6dbcb}
-#rec button.on,#rec button:hover{color:white;background:#006857}
-#why{padding-top:7px;color:#145047}
-@media(max-width:600px){#match{padding:10px;font-size:14px}#cover{flex:1;min-width:0}#rec{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#rec span{display:none}#match label{gap:6px}#why{font-size:13px}}
-</style>
-<header><div><small>UIR BULLDOGS</small><h1>Playbook offensif</h1></div><button onclick="document.querySelector('#plan').scrollIntoView()">Lecture du jeu ↓</button></header>
-<div id="fallback">Chargement du playbook…</div><section id="match"><label>Défense <select id="cover">
-<option>2–2 + blitz</option><option>Man-to-man + blitz</option><option>Man-to-man + safety</option><option>3–1 + blitz</option><option>1–3 + blitz</option><option>2–3 sans blitz</option>
-</select></label><div id="tip"></div><div id="rec" aria-label="Plays conseillés"></div><div id="why" aria-live="polite"></div></section><nav id="menu"></nav><main><article><div class=bar><select id=pick aria-label="Choisir le jeu"></select><button id=flip>Miroir ⇄</button></div>
+:root{color-scheme:light;--ink:#112d38;--accent:#006857;--line:#d4e0dc}body{background:#edf2ef}h1{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:6px 0}.sub{color:#52716e;margin:6px 0 0;font-size:14px}header{padding:8px 2px 14px}#match{border:1px solid #cbdcd4;border-top:4px solid #006857;box-shadow:0 4px 18px #15382e0d}h2{line-height:1.2}.matchhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.matchhead h2{margin:4px 0 12px}.tag{display:inline-block;font-size:13px;font-weight:750;background:#e0f2e9;color:#075a4d;padding:6px 10px;border-radius:20px}.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.settings label{font-size:13px;font-weight:700;color:#3a635c;display:flex;flex-direction:column;gap:5px}.settings select,.settings input{width:100%;min-width:0;font-size:15px;color:var(--ink);background:#fff;border:1px solid #c8d6d3;padding:10px;border-radius:9px}.scout{background:#edf5f0;border-radius:9px;padding:10px 12px;margin:12px 0;font-size:14px}.recgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.recitem{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:12px;border:1px solid #c9dcd3;background:#f8fcfa;min-width:0}.recitem:first-child{border-color:#008471;background:#e4f6eb}.recitem:hover,.recitem:focus-visible{background:#103642;color:#fff}.recitem:hover small,.recitem:focus-visible small{color:#a9ead0}.recitem span{font-size:14px;line-height:1.35}.recitem strong{font-size:17px}.muted{color:#55716d;font-size:13px;margin:9px 0 0}.currentfit{padding:9px 10px;background:#edf5f0;border-left:3px solid #008471;margin-bottom:12px;font-size:13px}.quickbar{margin-top:8px}.quickbar button{font-size:13px}.tablewrap{overflow-x:auto}#logrows td{overflow-wrap:anywhere}#logstatus{font-size:13px;color:#006857}footer{text-align:center;font-size:12px;color:#55716d;padding:18px 8px}nav{margin-top:12px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2b9387;outline-offset:2px}body.fieldfocus{max-width:1100px}body.fieldfocus>header,body.fieldfocus>section,body.fieldfocus>nav,body.fieldfocus>footer,body.fieldfocus #notes{display:none}body.fieldfocus main{display:block;margin:0}body.fieldfocus article{position:static}body.fieldfocus #field{max-height:70vh;margin:auto;width:auto;max-width:100%}button,select{min-height:40px}#field{touch-action:pan-y}#pick{max-width:100%;min-width:0}#menu button{white-space:nowrap}#time{font-variant-numeric:tabular-nums}.bar label select{min-height:36px}
+@media(max-width:780px){body{padding:10px}#match{margin-top:0}.settings{grid-template-columns:1fr 1fr}.settings label:first-child{grid-column:1/-1}#menu{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:3px 0 8px;scrollbar-width:thin}#menu button{flex:0 0 auto}.recitem{padding:10px}.recitem strong{font-size:15px}.recitem span{font-size:13px}main{margin-top:4px}main section{margin-top:12px}#field{margin:8px 0}article .bar button,article .bar select{font-size:14px;padding:7px 9px}#pick{flex:1}#notes{font-size:15px}body.fieldfocus{padding:4px}body.fieldfocus #field{max-height:72vh}#training .settings label{grid-column:1/-1}}@media(max-width:370px){.recgrid{grid-template-columns:1fr}.settings{grid-template-columns:1fr}.settings label{grid-column:1/-1}}@media print{#training,#match .settings,#match .recgrid,.quickbar{display:none}}
+</style></head><body>
+<header><div><small>UIR BULLDOGS &nbsp; • &nbsp; 5V5</small><h1>Playbook offensif</h1><p class="sub">Match center · Flag football féminin</p></div><button onclick="document.querySelector('#plan').scrollIntoView()">Lecture du jeu ↓</button></header>
+<section id="match" aria-label="Assistant tactique">
+<div class="matchhead"><div><small>01 / MATCH CENTER</small><h2>Quelle défense est en face ?</h2></div><span class="tag" id="defbadge">2–2 + blitz</span></div>
+<div class="settings"><label>Défense observée<select id="scheme"><option value="22">2–2 + blitz · zone</option><option value="man">1 contre 1 + blitz · man</option><option value="13">3–1 + blitz · zone</option><option value="31">1–3 + blitz · zone</option><option value="23">2–3 · sans blitz</option><option value="32">3–2 · sans blitz</option><option value="man5">1 contre 1 · sans blitz</option></select></label><label>Situation<select id="situation"><option value="normal">Jeu courant</option><option value="short">Courte distance (1–3 yd)</option><option value="long">Longue distance (8+ yd)</option><option value="goal">End zone / passe obligatoire</option></select></label><label>Comportement<select id="reaction"><option value="base">Standard</option><option value="wide">Contain large / extérieur</option><option value="inside">Intérieur serré</option></select></label></div>
+<div id="scout" class="scout"></div><div id="rec" class="recgrid"></div><p class="muted" id="recfoot">Hypothèses de coaching, pas des probabilités de réussite. Confirmer la couverture après le snap.</p>
+</section><nav id="menu" aria-label="Tous les plays"></nav><main><article><div class=bar><select id=pick aria-label="Choisir le jeu"></select><button id=flip>Miroir ⇄</button><button id=focus aria-pressed="false">⛶ Terrain</button></div>
 <div class=bar style="margin-top:10px"><button id=def aria-pressed=false>Activer la défense</button><label id=target>Cible <select id=wr><option>REO</option><option>Nada</option></select></label></div>
 <div id=info style="font-size:14px;margin-top:6px"></div><svg viewBox="0 0 550 465" id=field></svg>
 <div class=bar><button id=go class=on>▶ Lire</button><button id=reset>↺ Départ</button><select id=speed aria-label=Vitesse><option value=".5">× 0,5</option><option value="1">× 1</option><option value=".25">× 0,25</option></select><strong id=time></strong></div>
 <input id=seek type=range min=0 max=3.4 step=.01 value=0 aria-label=Temps>
-<div id=key></div></article><section id=notes></section></main>
-<section id=plan><details open><summary>01 &nbsp; Lire la défense</summary>
-<p>Les conseils dépendent de l’alignement choisi. Les chiffres indiquent les courtes puis les safeties. La simulation illustre une réaction possible, sans calculer les sacks ou les interceptions. Les étoiles indiquent les priorités d’apprentissage. En 2–2 avec blitz, deux courtes (C) doivent protéger la largeur et l’intérieur. Les deux safeties (S) ferment les gains longs. La blitzeuse (B) réduit le temps de Hiba. Cette photo peut cacher une zone, du man ou un mélange. Active la défense pour suivre les losanges après le snap. La ligne rose indique la pression possible. Aucune réaction défensive n’est garantie.</p>
+<div id=key></div><div class="bar quickbar"><button id="stepback">− 0,25 s</button><button id="stepnext">+ 0,25 s</button><button id="routes" aria-pressed="true">Masquer tracés</button></div></article><section id=notes></section></main>
+<section id=plan><details><summary>02 &nbsp; Décoder le 2–2 + blitz</summary>
+<p>Deux courtes (C) doivent protéger la largeur et l’intérieur. Les deux safeties (S) ferment les gains longs. La blitzeuse (B) réduit le temps de Hiba. Cette photo peut cacher une zone, du man ou un mélange. Active la défense pour suivre les losanges après le snap. La ligne rose indique la pression possible. Aucune réaction défensive n’est garantie.</p>
 <p><b>Au bord.</b> Regarde les hanches de la courte côté ballon. Si elle court vers la sideline et dépasse la porteuse, plante un pied et remonte derrière sa hanche intérieure. Si elle reste serrée, prends la largeur puis tourne vertical avant la touche. Si la safety descend déjà à cet endroit, garde le gain disponible.</p>
 <p><b>Au milieu.</b> Une blitzeuse qui part libère de la profondeur, mais son trajet reste dangereux. Cherche le demi-espace entre B et C après le départ de B. Une safety basse peut fermer ce trou. Si B recule, oublie le slant intérieur aveugle et teste le bord.</p>
 <p><b>Sans ballon.</b> Ghita sort en diagonale à l’opposé du couloir du blitz vers une vraie fenêtre de passe. Si la ligne directe vers Hiba est occupée, elle cède le passage. Aucune joueuse ne vise une défenseuse, ne ralentit devant elle ou n’escorte la porteuse. Dès que le run est identifié, sortir de la poursuite. Déplacer le côté de sortie de Ghita si B change de côté.</p>
 </details></section>
-<section><details open><summary>02 &nbsp; Hiba • décision en trois temps</summary>
-<aside>Avant le snap → zone de passe obligatoire ? P3 ou P4. Sinon, confirmer le code et le côté. REO peut annoncer « miroir » avant la mise en place. Une fois placées, un seul appel final.</aside>
+<section><details open><summary>03 &nbsp; Hiba • décision en trois temps</summary>
+<aside>Avant le snap → zone de passe obligatoire ? P8 ou P3 (P4/P5 seulement si le temps le permet). Sinon, confirmer le code et le côté. REO peut annoncer « miroir » avant la mise en place. Une fois placées, un seul appel final.</aside>
 <p><b>Run annoncé</b> → sécurise le snap → donne à la joueuse nommée. Si elle manque le rendez-vous, garde le ballon en sécurité, ne lance pas une balle improvisée. Aucun read option. La porteuse choisit son cut.</p>
 <p><b>Passe annoncée</b> → regarde la courte de la cible → fenêtre libre jusqu’aux mains, lance à hauteur de poitrine. Si elle ferme, utilise uniquement la seconde cible prévue si elle est déjà visible et libre. Sous pression, protège le ballon, accepte le sack plutôt que de forcer ou de jeter illégalement. Dans la no-run zone, préparer la passe au-delà de la ligne dès le huddle.</p>
 <p><b>Après</b> → REO rapporte « courte large / courte serrée ». Yassine suit la première safety qui descend et note gain, échange propre et pression avant la sortie du ballon. Hiba ne doit pas suivre les cinq défenseuses.</p></details></section>
-<section><details open><summary>03 &nbsp; Classement • cliquer pour trier</summary><p>De 1 à 3, faible à élevé. Potentiel de gros gain si la lecture est bonne. Estimations de coaching, à remplacer par vos résultats. ★ = priorité.</p><table><thead><tr><th>Jeu</th><th onclick="rank(0)">Difficulté ↕</th><th onclick="rank(1)">Risque ↕</th><th onclick="rank(2)">Potentiel ↕</th></tr></thead><tbody id=rows></tbody></table></details></section>
+<section><details open><summary>04 &nbsp; Classement • cliquer pour trier</summary><p>De 1 à 3, faible à élevé. Potentiel de gros gain si la lecture est bonne. Estimations de coaching, à remplacer par vos résultats. ★ = priorité.</p><table><thead><tr><th>Jeu</th><th onclick="rank(0)">Difficulté ↕</th><th onclick="rank(1)">Risque ↕</th><th onclick="rank(2)">Potentiel ↕</th></tr></thead><tbody id=rows></tbody></table></details></section>
+<section id="training"><div class="matchhead"><div><small>05 / SUIVI TERRAIN</small><h2>Journal de match & entraînement</h2></div><button id="export">Exporter CSV</button></div><p class="muted">Note les résultats réels de chaque appel. Les données restent sur cet appareil, dans ce navigateur.</p><div class="settings"><label>Résultat<select id="outcome"><option value="Gain">Gain</option><option value="First down">First down</option><option value="TD">Touchdown</option><option value="Incomplète">Passe incomplète</option><option value="Sack">Sack</option><option value="Perte de balle">Perte de balle</option><option value="Aucun gain">Aucun gain</option></select></label><label>Gain en yards (facultatif)<input id="yards" type="number" min="-30" max="80" placeholder="ex. 7" inputmode="decimal"></label><label>Observation (facultatif)<input id="observation" maxlength="150" placeholder="ex. safety descend tôt"></label></div><div class="bar"><button class="on" id="saveplay">+ Enregistrer le play actuel</button><button id="clearlog">Effacer le journal</button><span id="logstatus" role="status"></span></div><div id="logsummary" class="scout"></div><div class="tablewrap"><table><thead><tr><th>Play</th><th>Défense</th><th>Résultat</th><th>Yards</th><th>Observation</th><th></th></tr></thead><tbody id="logrows"></tbody></table></div></section>
+<footer>UIR BULLDOGS · Carnet tactique · Simulations indicatives, sans contact ni écran. Vérifier le règlement du tournoi avec le coach.</footer>
 <script>
 const $=id=>document.getElementById(id)
 const plays=[
 ['R1','Fusée',112,'Maissae prend le bord droit.','Courte serrée ou en recul.','Elle garde le contain et la safety descend.','R2 vers sa hanche intérieure dès qu’elle déborde.'],
-['R2','Virage',112,'Maissae montre le bord droit puis coupe vertical à 4 yd de l’axe.','La courte poursuit R1 vers la touche.','La courte reste carrée dans le gap.','Reprendre R1 si elle se resserre.'],
+['R2','Virage',112,'Kyra démarre très large à droite et monte verticalement. Maissae reçoit le handoff puis remonte à 2 yd de l’axe.','La défenseuse s’écarte avec Kyra et le milieu reste libre.','En zone, la courte peut rester dedans. La blitzeuse peut aussi fermer le couloir.','Si la courte reste serrée, tester R1 au prochain snap. Ne pas forcer le passage.'],
 ['R3','Éclair',113,'Kyra traverse vers la gauche et accélère au bord.','La courte suit REO en profondeur.','La courte ignore REO et reste large.','R4 si elle déborde, P1 si elle plonge.'],
 ['R4','Crochet',212,'Kyra vend R3 puis remonte à gauche dans le premier intervalle.','La courte a pris deux pas vers la touche.','La safety remplit le gap très tôt.','R1 de l’autre côté si cette safety triche.'],
 ['R5','Jet',223,'Maissae arrive lancée de gauche et prend le bord droit.','Le contain démarre tard. La motion donne de la vitesse.','Snap tardif ou trajectoire trop près de Hiba.','Revenir à R1 statique dès le premier échange incertain.'],
@@ -55,40 +42,18 @@ const plays=[
 ['R7','Retour',333,'Maissae part à droite puis replante vers le demi-espace gauche.','B part franchement côté droit et la courte gauche recule.','B contient au centre ou le backside reste à plat. Pas de retour dans le trafic.','Si l’axe est fermé, rester sur R2. À retirer au moindre doute.'],
 ['P1','Flash',112,'Slant court de REO. Hiba garde les mains au ballon.','La courte monte sur le run ou reste extérieure.','Elle saute le slant ou B coupe la ligne de passe.','P4 contre levier intérieur. Ne pas lancer à travers B.'],
 ['P2','Écho',332,'Fake handoff à Maissae puis passe à REO sur un stop intérieur.','Les courtes réagissent aux mains de Hiba et le rush est lent.','Le fake libère une deuxième rusher.','P1 sans fake si Hiba doit précipiter son lancer.'],
-['P3','X · Hitch puis In',212],['P4','H · Front pylon',333],['P5','Z · Back line',333],['P6','Triangle',323],['P7','Double out',212]]
-let active=false,end=3.4
+['P3','X · Hitch puis In',212],['P4','H · Front pylon',333],['P5','Z · Back line',333],['P6','Triangle',323],['P7','Double out',212],['P8','Quick Goal · Out',112]]
+let active=true,end=3.4,showRoutes=true,scheme='22',situation='normal',reaction='base'
 $('def').onclick=()=>{active=!active;$('def').className=active?'on':'';$('def').textContent=active?'Désactiver la défense':'Activer la défense';$('def')['ariaPressed']=String(active);draw()}
 $('wr').onchange=()=>choose(i,true)
 let i=0,d=1,t=0,run=false,last=0,sortDir=1
-const star=j=>[0,1,2,7,9].includes(j)?'★ ':''
+const star=j=>[0,1,2,7,9,12].includes(j)?'★ ':''
 function rank(k){$('rows').innerHTML=plays.map((p,j)=>[j,...String(p[2])]).sort((a,b)=>sortDir*(a[k+1]-b[k+1])).map(([j,...v])=>'<tr><td><button onclick="choose('+j+');scrollTo(0,0)">'+star(j)+plays[j][0]+'</button></td>'+v.map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('');sortDir*=-1}
 rank(0)
 plays.forEach(([c,n],j)=>{$('menu').innerHTML+='<button onclick="choose('+j+')">'+c+'</button>';$('pick').add(new Option(star(j)+c+' · '+n,j))})
 function side(s){return d==1?s:s.replace(/droit(e)?|gauche/g,(m,e,offset,str)=>m=='gauche'?(/(?:à |vers la |la |courte |safety |moitié )$/.test(str.slice(0,offset))?'droite':'droite'):'gauche')}
 const colors=['#ffe183','#76e2ee','#c6adff','#7cf49a','#ffab72']
 let paths,names,jet,pass,who,release,catchT,goal
-let scheme=0
-const reads=[
-['Deux courtes, deux safeties. Regarde si la courte déborde ou reste serrée.',
-[0,'Si la courte reste serrée, Maissae peut gagner le bord.'],[1,'Si elle anticipe le sweep, Maissae remonte à l’intérieur.'],[7,'Slant rapide dans le dos de la courte qui monte sur le run.'],[13,'Les outs écartent les courtes. Cherche REO si le centre se libère.'],[9,'Si H attire la safety, X rentre derrière la courte. Seulement si le blitz tarde.']],
-['Quatre marquages individuels et une blitzeuse. Cherche la séparation dès le départ.',
-[7,'Slant rapide si ta défenseuse protège l’extérieur.'],[5,'Si le marquage suit Maissae en motion, Kyra attaque l’autre côté. Elle doit encore battre sa propre défenseuse.'],[2,'Si la défenseuse de REO la suit au fond, Kyra peut attaquer le bord.'],[13,'Nada casse vers la touche si sa défenseuse protège l’intérieur.'],[12,'Choisis Nada sur le out rapide si sa défenseuse reste dedans. Évite la longue traversée sous pression.']],
-['Quatre marquages et une safety libre, sans rush initial. Observe le côté choisi par la safety.',
-[4,'La motion donne de l’élan à Maissae si sa défenseuse est en retard.'],[5,'Kyra revient côté opposé si la safety glisse avec Maissae.'],[7,'Attaque la hanche intérieure avant que la safety ne descende.'],[10,'Le double changement de direction de H peut décrocher sa défenseuse.'],[12,'Si la safety suit la verticale, REO peut se séparer sur la traversée.']],
-['Trois courtes et une safety. Évite de forcer au milieu si la défense reste à plat.',
-[0,'Déborde si la courte extérieure est rentrée. Inverse le côté si nécessaire.'],[1,'Si le bord est fermé, coupe entre la courte extérieure et celle du centre.'],[2,'Teste Kyra si la défenseuse de bord recule avec REO.'],[12,'Nada en out si la courte extérieure se resserre. La traversée de REO demande du temps.'],[13,'Vise Nada si la courte reste dedans. Ne force pas le hook devant la centrale.']],
-['Une seule courte au centre, trois profondes. Attaque la largeur avant la descente des safeties.',
-[0,'Maissae prend le bord loin de la courte centrale.'],[2,'Même lecture avec Kyra sur l’autre bord.'],[4,'La motion permet à Maissae de partir lancée vers la touche.'],[13,'Cherche Nada à l’extérieur, sous la safety.'],[12,'Le out de Nada passe sous la verticale de Maissae si la safety recule.']],
-['Deux courtes, trois profondes, sans rush initial. Exploite le dessous de la couverture.',
-[1,'Coupe sous la courte qui élargit pour contenir Maissae.'],[3,'Kyra attaque le gap intérieur si le bord est protégé.'],[8,'Si la courte réagit au fake, stop de REO dans le trou. Le fake peut déclencher la pression.'],[9,'X peut patienter puis rentrer si les safeties restent profondes.'],[13,'Si les deux courtes s’écartent, cherche REO devant la safety centrale.']]
-]
-function suggest(){
-let [hint,...picks]=reads[scheme], hit=picks.find(([j])=>j===i)
-$('tip').textContent=hint
-$('rec').innerHTML=picks.map(([j],k)=>'<button class="'+(j===i?'on':'')+'" onclick="choose('+j+')">'+plays[j][0]+'<span> · '+plays[j][1]+'</span></button>').join('')
-$('why').innerHTML='<b>Conseils · 3 terrain / 2 end zone</b> · '+(hit?plays[i][0]+' — '+hit[1]:'Essaie '+plays[picks[goal?3:0][0]][0]+' — '+picks[goal?3:0][1])
-}
-$('cover').onchange=e=>{scheme=e.target.selectedIndex;choose(i,true);if(!active)$('def').onclick()}
 function choose(j,keep=false){
 if(!keep&&i!=j)$('wr').value=j==9?'Nada':'REO'
 i=j;run=false;jet=j==4||j==5;pass=j>=7;goal=j>=9;who=pass?(j==11?4:2):[2,3,5].includes(j)?4:3
@@ -97,8 +62,7 @@ t=jet?-.85:0;$('seek').min=t;$('pick').value=j
 Array.from($('menu').children).forEach((b,k)=>b.className=k==j?'on':'')
 end=goal?4.3:3.4;$('seek').max=end;$('target').hidden=!pass
 names=['Hiba','Ghita',pass?$('wr').value:'REO','Maissae','Kyra']
-suggest();if(j>=12){extra(j);draw();return}
-if(goal){red(j);draw();return}
+if(goal){red(j);updateCurrent();draw();return}
 let m=jet?[[-.85,-7,-5],[0,-3.4,-5]]:[[0,-2.4,-4.5]],k=[[0,2.4,-4.5]]
 let right=[[1.65,4,-2.8],[2.4,8,0],[3.4,10,5]],left=right.map(([a,x,y])=>[a,-x,y])
 let inside=[[1.55,3.6,-2.8],[2.2,4,.6],[3.4,3,7]]
@@ -106,17 +70,18 @@ let reo=[[0,goal?-5:-7,-.5],[1,-7,3],[2.5,-10,10]]
 if(j==7)reo=[[0,-7,-.5],[.75,-7,1.6],[catchT,-4,3.5],[3.4,-3,10]]
 if(j==8)reo=[[0,-7,-.5],[1,-7,3],[1.65,-5,4],[catchT,-5,4],[3.4,-6,10]]
 if(goal)reo=[[0,-5,-.5],[1.25,-5,4],[catchT,j==10?-8:-4,6],[3.4,j==10?-8:-4,6]]
-if(who==3||j==8)m.push([.8,-.55,-3.85],... (j==1?inside:j==6?[[1.32,1.3,-3.3],[2,-1.6,-1.6],[3.4,-3,6]]:right))
+if(who==3||j==8)m.push([.8,-.55,-3.85],... (j==1?[[1.42,2.25,-2.7],[2,2,.5],[3.4,1.8,8]]:j==6?[[1.32,1.3,-3.3],[2,-1.6,-1.6],[3.4,-3,6]]:right))
 else if(j==5)m.push([.8,-.2,-5.7],[2,6,-5],[3.4,10,-2])
 else m.push([1,-6,-4.5],[2.6,-11,-4])
 if(who==4&&!pass)k.push([.8,.55,-3.85],...(j==3?inside.map(([a,x,y])=>[a,-x,y]):left))
 else k.push([1,6,-4.5],[2.6,11,-4])
+if(j==1)k=[[0,10.8,-.5],[1,10.8,3.7],[2.75,10.8,12]]
 if(j==11)k=[[0,6,-.5],[1.3,6,4],[catchT,5,6]]
 paths=[[[0,0,-3.1],[.8,0,-3.1],[3.4,0,-3.1]],[[0,0,0],[.8,-2,1],[2.6,-2,goal?10:9]],reo,m,k]
 let [c,n,v,a,b,f,g]=plays[j].map(x=>pass&&typeof x=='string'?x.replaceAll('REO',names[2]):x)
-$('notes').innerHTML='<small>'+(j==11?'OPEN':jet?'JET':'SPLIT')+' / '+(pass?'PASS':'RUN')+(d<0?' / MIROIR':'')+'</small><h2>'+c+' · '+n+'</h2><aside>'+side(a)+'</aside><b>Hiba • '+(pass?(j==11?'Choisis Nada ou REO avant le snap. Schéma pour Nada.': 'Lis la courte côté '+names[2]+'. Lance seulement si le couloir est libre.'):'Remise à '+names[who]+', sans lecture après le snap.')+'</b><p>'+(jet?'−0,85 s • Maissae part latéralement. Snap à 3,4 yd de l’axe.<br>':'')+'0 → 0,35 s • Ghita snap, Hiba sécurise à deux mains.<br>'+(pass?(j==8?'0,8 s • Tendre puis retirer le ballon, replacer les pieds.<br>':'Aucun fake des mains. Pieds orientés vers la cible.<br>')+release+' s • Lâcher → '+catchT.toFixed(2)+' s • Catch visé.':'0,8 s • Présenter à la taille. La RB serre puis accélère.<br>1,5 → 3,4 s • Lire le contain, un seul cut puis vertical.')+'</p><h3>Missions individuelles</h3>'+paths.map((p,k)=>{let [,x,y]=p[0];return '<div><b>'+names[k]+'</b> · '+(x?Math.abs(x)+(x*d<0?' G':' D'):'axe')+' / '+Math.abs(y)+' yd derrière. '+[pass?'Reste derrière la LOS.':'Ouvre les hanches et reste hors de la poursuite.','Libère le rush, monte côté '+(d==1?'gauche':'droit')+' sans écran.',who==2?'Montre tes mains au break.':goal?'Attaque le fond gauche de l’intervalle.'.replace('gauche',d==1?'gauche':'droit'):'Élargis en profondeur sans chercher le contact.',who==3?'Prends la remise, yeux sur la courte.':j==8?'Ferme les bras à vide et vends R1.':j==5?'Passe nettement derrière Kyra.':'Écarte-toi sans recevoir.',j==11?'Stop à 6 yd, face à Hiba.':who==4?'Sécurise avant de couper.':'Écarte-toi sans gêner la poursuite.'][k]+'</div>'}).join('')+'<p><b>À appeler si</b> · '+side(b)+'</p><p><b>Danger</b> · '+side(f)+'</p><b>Ajustement</b> · '+side(g)+(goal?'<aside>LOS à 5 yd du but sur le dessin. Plus près, garder le break dans l’end zone et avancer le lancer.</aside>':'')
+$('notes').innerHTML='<small>'+(j==1?'WIDE':j==11?'OPEN':jet?'JET':'SPLIT')+' / '+(pass?'PASS':'RUN')+(d<0?' / MIROIR':'')+'</small><h2>'+c+' · '+n+'</h2><aside>'+side(a)+'</aside><b>Hiba • '+(pass?(j==11?'Choisis Nada ou REO avant le snap. Schéma pour Nada.': 'Lis la courte côté '+names[2]+'. Lance seulement si le couloir est libre.'):'Remise à '+names[who]+', sans lecture après le snap.')+'</b><p>'+(jet?'−0,85 s • Maissae part latéralement. Snap à 3,4 yd de l’axe.<br>':'')+'0 → 0,35 s • Ghita snap, Hiba sécurise à deux mains.<br>'+(pass?(j==8?'0,8 s • Tendre puis retirer le ballon, replacer les pieds.<br>':'Aucun fake des mains. Pieds orientés vers la cible.<br>')+release+' s • Lâcher → '+catchT.toFixed(2)+' s • Catch visé.':'0,8 s • Présenter à la taille. La RB serre puis accélère.<br>1,5 → 3,4 s • Lire le contain, un seul cut puis vertical.')+'</p><h3>Missions individuelles</h3>'+paths.map((p,k)=>{let [,x,y]=p[0];return '<div><b>'+names[k]+'</b> · '+(x?Math.abs(x)+(x*d<0?' G':' D'):'axe')+' / '+Math.abs(y)+' yd derrière. '+[pass?'Reste derrière la LOS.':'Ouvre les hanches et reste hors de la poursuite.','Libère le rush, monte côté '+(d==1?'gauche':'droit')+' sans écran.',who==2?'Montre tes mains au break.':goal?'Attaque le fond gauche de l’intervalle.'.replace('gauche',d==1?'gauche':'droit'):'Élargis en profondeur sans chercher le contact.',j==1?'Vise le couloir intérieur, yeux sur la blitzeuse.':who==3?'Prends la remise, yeux sur la courte.':j==8?'Ferme les bras à vide et vends R1.':j==5?'Passe nettement derrière Kyra.':'Écarte-toi sans recevoir.',j==1?'À 1,7 yd de la touche, cours tout droit sans faire écran.':j==11?'Stop à 6 yd, face à Hiba.':who==4?'Sécurise avant de couper.':'Écarte-toi sans gêner la poursuite.'][k]+'</div>'}).join('')+'<p><b>À appeler si</b> · '+side(b)+'</p><p><b>Danger</b> · '+side(f)+'</p><b>Ajustement</b> · '+side(g)+(goal?'<aside>LOS à 5 yd du but sur le dessin. Plus près, garder le break dans l’end zone et avancer le lancer.</aside>':'')
 $('key').innerHTML='● UIR &nbsp; ◇ Défense &nbsp; 🟡 Ballon &nbsp; ··· Passe ou remise<br>↑ Attaque · lignes tous les 5 yd · G/D depuis Hiba. Temps indicatifs. '+(jet?'La motion commence avant 0. ':'')+'Le mouvement après catch ou handoff illustre un espace possible.'
-draw()}
+updateCurrent();draw()}
 function pos(p,u){for(let k=1;k<p.length;k++){let [a,x,y]=p[k-1],[b,X,Y]=p[k];if(u<=b){let r=Math.max(0,(u-a)/(b-a));return [x+(X-x)*r,y+(Y-y)*r]}}return p.at(-1).slice(1)}
 function extra(j){
 const tri=j===12,deep=names[2]==='REO',side=d===1?'droite':'gauche',opp=d===1?'gauche':'droite'
@@ -135,6 +100,14 @@ $('notes').innerHTML='<small>UIR BULLDOGS • END ZONE • 5 YD</small><h2>'+pla
 $('key').innerHTML='X · REO &nbsp; Y · Nada &nbsp; C · Ghita &nbsp; Z · Maissae<br>Jaune · ballon &nbsp; Rose · défense &nbsp; Vert · goal line'
 }
 function red(j){
+if(j===12||j===13){extra(j);return}
+if(j===14){
+let A=names[2],B=A==='REO'?'Nada':'REO';names=['Hiba','Ghita',A,'Maissae',B];who=2;release=1.12;catchT=1.65;end=2.8;$('seek').max=end;
+paths=[[[0,0,-3.1]],[[0,0,0],[.55,1.5,1],[2.8,3,7]],[[0,-7,-.4],[1.05,-7,5.6],[1.65,-10,5.8],[2.8,-11.5,6.1]],[[0,7,-.4],[1,7,5],[2.8,10,9]],[[0,-2.5,-.4],[.9,-2.5,3.3],[2.8,-1,9]]];
+$('notes').innerHTML='<small>END ZONE • QUICK PASS • 5 YD</small><h2>P8 · Quick Goal Out</h2><aside><b>Hiba → '+A+'</b><br>Passe rapide vers l’extérieur, au-delà de la ligne de but. Si la défenseuse tient déjà ce couloir, ne force pas. Ghita peut être une solution courte si elle est libre et que le règlement le permet.</aside><h3>Missions</h3><p><b>'+A+'</b> · Monte jusqu’à la ligne de but, coupe vers la touche, montre les mains. Reste dans les limites.</p><p><b>Hiba</b> · Snap sûr, pieds orientés vers la cible, sortie rapide si elle est libre.</p><p><b>Ghita</b> · Snap puis diagonale indépendante. Laisse le passage au rush.</p><p><b>Maissae et '+B+'</b> · Tracés séparés, sans écran ni contact.</p><b>Timing indicatif</b><p>Lâcher 1,12 s · catch 1,65 s. Adapter la profondeur à la distance réelle du but.</p>';
+$('key').innerHTML='Quick out · Jaune : ballon · Rose : défense · Vert : ligne de but';return;
+}
+
 let X=[[0,-9,-.4],[1.32,-9,6.4],[1.55,-9,6],[2.85,-1,6],[3.5,3,6]],
 H=[[0,-4,-.4],[1.65,-4,8.3],[2.55,-7.6,12],[3.85,-11.3,6]],
 Z=[[0,7,-.4],[.7,4,2],[1.4,3,6],[2.8,3,14],[4.3,-6,14]],
@@ -145,78 +118,75 @@ paths=[[[0,0,-3.1]],C,[X,H,Z][u],u==2?H:Z,u==0?H:X]
 who=2;release=[1.84,3.04,3.1][u];catchT=[2.54,3.85,4.1][u]
 paths[2]=paths[2].filter(p=>p[0]<catchT).concat([[catchT,...pos(paths[2],catchT)]])
 let x=u?B:A,h=u==0?B:u==1?A:'Maissae',z=u==2?A:'Maissae',left=d==1?'gauche':'droite',right=d==1?'droite':'gauche'
-$('notes').innerHTML='<small>END ZONE • COVER 2 • 5 YD</small><h2>'+plays[j][0]+' · '+plays[j][1]+'</h2><aside><b>Hiba → '+A+'</b><br>'+[
+$('notes').innerHTML='<small>END ZONE • 5 YD</small><h2>'+plays[j][0]+' · '+plays[j][1]+'</h2><aside><b>Hiba → '+A+'</b><br>'+[
 'Si la safety suit H et que la courte reste large, lance à X dès son retour vers le milieu. Si le rush arrive vite, cherche déjà X au hitch.',
 'Si la safety reste au fond et que la courte suit X dedans, vise H au retour vers le pylône avant. Si la courte reste au bord, cherche X tôt.',
 'Si la safety attaque H et que l’autre suit Ghita, Z traverse derrière elles. Si la safety reste profonde, privilégie X tôt.'][u]+'</aside><p>Le menu Cible échange les rôles de REO et Nada. P3, P4 et P5 montrent trois lectures de la même formation.</p><h3>Au snap</h3><p><b>Hiba · QB</b> à 3,1 yd derrière Ghita. Regarde la safety côté H puis la courte sous le tracé.</p><p><b>'+x+' · X</b> à 9 yd côté '+left+'. Hitch à 6 yd, pause puis in vers le milieu.</p><p><b>'+h+' · H</b> à 4 yd côté '+left+'. Vends le corner, replante puis reviens au front pylon.</p><p><b>Ghita · C</b> au centre. Snap puis diagonale vers le back pylon côté '+right+'. Laisse le couloir du rush libre.</p><p><b>'+z+' · Z</b> à 7 yd côté '+right+'. Trois pas dedans, monte puis longe le fond à 1 yd de la limite.</p><b>Timing indicatif</b><p>Snap à 0 s · lâcher à '+release+' s · catch à '+catchT+' s.</p>'+(u?'⚠ Lecture longue, uniquement si le blitz tarde. Sous pression immédiate, choisir X au hitch avant le développement du corner.':'Si la courte ferme la ligne de passe, ne force pas au milieu.')
 $('key').innerHTML='X · Hitch / In &nbsp; H · Corner retour &nbsp; Z · Fond<br>Jaune · ballon &nbsp; Rose · défense &nbsp; Vert · goal line'
 }
+const schemes={
+ '22':{name:'2–2 + blitz',type:'zone',rush:true,spots:[[-6,11,'S'],[6,11,'S'],[-5,3,'C'],[5,3,'C'],[0,7.6,'B']],read:'Deux courtes, deux profondes, une blitzeuse. Observer le contain et la première safety qui descend.',normal:[[0,'Bord disponible si la courte se resserre.'],[7,'Slant rapide si la courte est extérieure et la ligne de passe libre.']],short:[[1,'Un cut vertical si le contain déborde.'],[7,'Passe rapide dans une fenêtre libre.']],long:[[2,'Vitesse de Kyra si le bord opposé est disponible.'],[7,'Slant en mouvement : prendre le gain disponible, pas de passe forcée.']],goal:[[14,'Quick out si la courte est intérieure.'],[9,'Hitch/In si la fenêtre est libre ; lancer tôt sous pression.']]},
+ 'man':{name:'1 contre 1 + blitz',type:'man',rush:true,read:'Quatre marquages individuels et une blitzeuse. Identifier le levier de la défenseuse de la cible, les changements et la pression.',normal:[[7,'Slant si la défenseuse protège l’extérieur.'],[2,'Course côté libre si les défenseuses suivent leurs joueuses sans ballon.']],short:[[7,'Gagner la séparation tôt.'],[1,'Cut vertical si la poursuivante déborde.']],long:[[7,'Séparation au break et yards après réception si disponibles.'],[0,'Maissae au bord si le contain est absent.']],goal:[[14,'Out rapide si la défenseuse protège l’intérieur.'],[9,'Hitch/In si la défenseuse dépasse le break.']]},
+ '13':{name:'3–1 + blitz',type:'zone',rush:true,spots:[[0,12,'S'],[-8,3,'C'],[0,3,'C'],[8,3,'C'],[2,7.6,'B']],read:'Trois défenseuses courtes, une profonde et une blitzeuse. Les fenêtres courtes peuvent être serrées ; regarder entre les zones et derrière les courtes.',normal:[[2,'Tester le bord opposé si la courte est trop intérieure.'],[7,'Slant seulement si l’intervalle entre deux courtes est vraiment libre.']],short:[[1,'Cut dans le premier intervalle disponible.'],[7,'Passe rapide si le couloir est ouvert.']],long:[[0,'Tester la largeur, sans forcer dans les trois courtes.'],[7,'Prendre une réception en mouvement plutôt que forcer profond.']],goal:[[9,'Hitch/In entre la ligne courte et la safety si libre.'],[14,'Out si la courte extérieure se resserre.']]},
+ '31':{name:'1–3 + blitz',type:'zone',rush:true,spots:[[-8,11,'S'],[0,12,'S'],[8,11,'S'],[0,3,'C'],[2,7.6,'B']],read:'Trois profondes, une courte et une blitzeuse. La courte couvre beaucoup de largeur ; exploiter un côté libre sans attendre les routes longues.',normal:[[0,'Attaquer un bord loin de la courte centrale.'],[2,'Tester le bord opposé avec Kyra.']],short:[[0,'Gagner rapidement la largeur disponible.'],[7,'Slant si la courte centrale quitte le couloir.']],long:[[2,'Prendre les yards après course si le bord est libre.'],[0,'Attaquer dessous ; la profondeur est chargée.']],goal:[[14,'Out rapide loin de la courte centrale.'],[9,'Hitch sous les trois profondes si libre.']]},
+ '23':{name:'2–3 sans blitz',type:'zone',rush:false,spots:[[-7,12,'S'],[0,12,'S'],[7,12,'S'],[-5,3,'C'],[5,3,'C']],read:'Deux courtes, trois profondes. Sans rush initial, Hiba peut lire plus calmement, dans les limites du règlement. Prendre dessous.',normal:[[7,'Slant dans une fenêtre entre courtes, sans forcer.'],[1,'Cut vertical si le contain s’élargit.']],short:[[1,'Remise et cut si l’intervalle est libre.'],[7,'Passe courte si la fenêtre est disponible.']],long:[[7,'Réception en mouvement sous les safeties.'],[0,'Course en largeur si les courtes sont intérieures.']],goal:[[9,'Hitch/In sous la couverture profonde.'],[14,'Quick out si le bord est ouvert.']]},
+ '32':{name:'3–2 sans blitz',type:'zone',rush:false,spots:[[-6,12,'S'],[6,12,'S'],[-8,3,'C'],[0,3,'C'],[8,3,'C']],read:'Trois courtes, deux profondes. Observer le demi-espace entre les courtes et les safeties ; ne pas lancer au milieu d’une zone fermée.',normal:[[2,'Course extérieure si le contain ne ferme pas.'],[7,'Slant dans un intervalle libre.']],short:[[1,'Un cut vers le premier gap libre.'],[7,'Passe rapide si les courtes se séparent.']],long:[[7,'Catch en mouvement entre les zones si possible.'],[2,'Vitesse au bord, seulement si le contain est battu.']],goal:[[9,'Hitch/In dans l’espace entre courtes et safeties.'],[10,'Front pylon si la safety reste au fond et la courte rentre.']]},
+ 'man5':{name:'Individuelle sans blitz',type:'man',rush:false,read:'Quatre cibles marquées, une défenseuse libre en aide dans cette simulation. Observer son placement et le levier individuel.',normal:[[7,'Slant si la défenseuse protège l’extérieur.'],[2,'Course si le côté est libéré par les tracés.']],short:[[7,'Séparation au premier break.'],[1,'Cut vertical si le bord est fermé.']],long:[[7,'Chercher une réception en mouvement.'],[0,'Course au bord si l’aide reste au milieu.']],goal:[[14,'Out rapide si levier intérieur.'],[10,'Retour au pylône si séparation et aide au fond.']]}
+};
+function defensiveStarts(){
+ let m=schemes[scheme],a=m.type==='man'?[1,2,3,4].map(k=>{let [x,y]=pos(paths[k],0);return [x+(x<0?-.8:.8),Math.max(.9,y+2),'M']}):m.spots.map(q=>q.slice());
+ if(m.type==='man')a.push(m.rush?[0,7.6,'B']:[0,11,'S']);
+ if(goal)a=a.map(([x,y,l])=>[x,l==='B'?y:l==='S'?Math.max(9,y):y,l]);
+ return a.map(([x,y,l])=>[Math.max(-11.5,Math.min(11.5,x+(reaction==='wide'&&l==='C'?Math.sign(x)*1.8:reaction==='inside'&&l==='C'?-x*.28:0))),y,l]);
+}
 function defense(){
-if(scheme){
-const man=scheme===1||scheme===2, blitz=![2,5].includes(scheme), high=goal?9:11, low=goal?4:3
-const shape=scheme===3?[[0,high,'S'],[-8,low,'C'],[0,low,'C'],[8,low,'C']]:[[-8,high,'S'],[0,high,'S'],[8,high,'S'],...(scheme===4?[[0,low,'C']]:[[-5,low,'C'],[5,low,'C']])]
-if(man){
-shape.length=0
-const order=[1,2,3,4].sort((a,b)=>pos(paths[a],0)[0]-pos(paths[b],0)[0])
-order.forEach((n,k)=>shape.push([pos(paths[n],0)[0],low+(k%2)*1.6,'M',n]))
-if(!blitz)shape.push([0,high,'S'])
+ let m=schemes[scheme],starts=defensiveStarts(),u=Math.max(0,t);
+ return starts.map(([x,y,l],k)=>{
+ if(!active||u===0)return [x,y,l];
+ let target=[x,y],speed=l==='B'?5.7:4.5;
+ if(i===1&&l==='C'&&x>4&&reaction==='wide'){target=pos([[0,x,y],[1.65,10,4],[3.4,4,7]],u)}
+ else if(l==='B'){
+   target=(!pass&&u>=.8)?pos(paths[who],Math.max(.8,u-.22)):[0,-3.1];
+ }else if(l==='M'){
+   let [ox,oy]=pos(paths[k+1],Math.max(0,u-.25));
+   if(!pass&&u>1.3&&!(i===1&&k===3)){[ox,oy]=pos(paths[who],Math.max(.8,u-.35));}
+   let leverage=reaction==='wide'?(ox<0?-1:1):reaction==='inside'?(ox<0?1:-1):x<0?-1:1;
+   target=[ox+leverage*.9,oy+1.05];
+ }else if(!pass&&u>.8){
+   let [bx,by]=pos(paths[who],Math.max(.8,u-.38));
+   target=l==='S'?[bx*.78+x*.22,Math.max(by+1,y-u*1.8)]:[bx+(x<bx?-1:1)*(reaction==='wide'?2.2:.9),Math.max(by+.5,0)];
+ }else{
+   // Follow the closest eligible route in the zone, not the intended target.
+   let relevant=paths.slice(1).map(p=>pos(p,Math.max(0,u-.25))).filter(([ox,oy])=>Math.abs(ox-x)<6.5&&(l==='S'?oy>=5:oy>=-1&&oy<=7));
+   relevant.sort((a,b)=>Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y));
+   if(relevant.length){let [ox,oy]=relevant[0];target=[x*.4+ox*.6,l==='S'?Math.max(goal?8:7,oy+1):Math.max(1,Math.min(6,oy+1))];}
+   if(pass&&u>catchT+.2){let [bx,by]=pos(paths[who],u-.2);target=[bx,by+1];}
+ }
+ let dx=target[0]-x,dy=target[1]-y,r=Math.min(1,speed*u/(Math.hypot(dx,dy)||1));return [Math.max(-12,Math.min(12,x+dx*r)),Math.max(-6.5,Math.min(14.5,y+dy*r)),l];
+ });
 }
-if(blitz)shape.push([goal?-2:3,7.6,'B'])
-return shape.map(([x,y,l,n])=>{
-if(!active||t<=0)return [x,y,l]
-let u=0,dx=x,dy=y
-while(u<t){
-let step=Math.min(.065,t-u);u+=step
-let [rx,ry]=pos(paths[who],u-.2),tx=x,ty=y
-if(!pass&&u>.95){
-tx=rx+(x-rx)*(l==='S'?.24:.08);ty=ry+(l==='S'?2.6:.5)
-}else if(l==='B'){tx=0;ty=-2.55}
-else if(n){let [a,b]=pos(paths[n],u-.25);tx=a+(x>0?.6:-.6);ty=Math.max(.7,b+1)}
-else if(pass){
-let deep=l==='S',best=99
-for(let path of paths.slice(1)){
-let [a,b]=pos(path,u-.3)
-if(b<0)continue
-let score=Math.abs(a-x)+Math.abs(b-y)*.55
-if(score<best){best=score;tx=x+.52*(a-x);ty=deep?Math.max(high-2,b+1):Math.min(low+2,b+.6)}
+function updateCurrent(){
+ let old=$('currentfit');if(old)old.remove();let el=document.createElement('div');el.id='currentfit';el.className='currentfit';let chosen=recommendations().find(q=>q[0]===i);el.textContent=(chosen?'Conseillé pour la situation : '+chosen[1]:situation==='goal'&&i<7?'⚠ Course : ne pas appeler en zone de passe obligatoire.':situation==='goal'&&i<9?'Passe courte possible selon règlement ; le dessin ne montre pas l’end zone.':'Autre option pour cette configuration. Vérifie la réaction de la défense.');$('notes').prepend(el);
 }
-if(u>release+.2){tx=rx;ty=ry+.6}
+function recommendations(){
+ let opts=schemes[scheme][situation].map(q=>q.slice());
+ if(situation==='normal'&&reaction==='base'&&scheme==='man')opts=[[1,'Si la défenseuse suit Kyra au large, Maissae attaque le milieu. Vérifie la trajectoire du blitz.'],[7,'Si une aide ferme le milieu, cherche le slant de REO ou Nada seulement si la ligne de passe est libre.']];
+ else if(situation==='goal'&&reaction==='inside')opts=[[14,'Quick out : exploiter le levier intérieur si la touche est libre.'],opts.find(q=>q[0]!==14)||[9,'Hitch/In si l’intervalle s’ouvre.']];
+ else if(situation==='goal'&&reaction==='wide')opts=[[9,'Hitch/In derrière le contain large si le milieu est libre.'],opts.find(q=>q[0]!==9)||[14,'Quick out seulement si la défenseuse quitte la touche.']];
+ else if(situation!=='goal'&&reaction==='wide')opts=[[1,'Cut vertical : si le contain déborde, remonter dans le premier intervalle libre.'],opts.find(q=>q[0]!==1)||[7,'Slant rapide si le couloir intérieur est libre.']];
+ else if(situation!=='goal'&&reaction==='inside')opts=[[0,'Fusée : prendre la largeur si le contain reste serré.'],opts.find(q=>q[0]!==0)||[2,'Tester l’autre bord avec Kyra.']];
+ if(situation==='goal'&&reaction==='base'&&scheme==='22')opts=[[13,'REO au milieu si les deux courtes suivent les outs.'],[14,'Out rapide si la courte protège le centre.']];
+ if(situation==='goal'&&reaction==='base'&&scheme==='man5')opts=[[12,'Si la safety suit la verticale, cherche REO sur la traversée.'],[13,'Nada sur le out si sa défenseuse protège le milieu.']];
+ if(situation!=='goal'&&reaction==='wide')opts=[[1,'Si Kyra attire la défenseuse au large, Maissae remonte dans le couloir intérieur.'],[7,'Si le blitz coupe la course, cherche le slant rapide dès le break.']];
+ if(situation!=='goal'&&reaction==='inside')opts=[[0,'Maissae prend le bord si la courte se resserre.'],[2,'Si le premier côté est couvert, tester Kyra sur l’autre bord.']];
+ return opts.slice(0,2);
 }
-let f=Math.min(1,step*(l==='B'?6.1:5.1)/(Math.hypot(tx-dx,ty-dy)||.01))
-dx+=(tx-dx)*f;dy+=(ty-dy)*f
+function refreshAdvice(){
+ $('defbadge').textContent=schemes[scheme].name;$('scout').textContent=schemes[scheme].read+' '+(reaction==='wide'?'Hypothèse : priorité extérieure.':reaction==='inside'?'Hypothèse : priorité intérieure.':'');
+ $('rec').replaceChildren();recommendations().forEach(([j,why],k)=>{let b=document.createElement('button');b.className='recitem';let small=document.createElement('small');small.textContent=k?'ALTERNATIVE':'PREMIER CHOIX';let title=document.createElement('strong');title.textContent=plays[j][0]+' · '+plays[j][1];let text=document.createElement('span');text.textContent=why;b.append(small,title,text);b.onclick=()=>{choose(j);$('field').scrollIntoView({block:'center',behavior:'smooth'});};$('rec').append(b);});updateCurrent();
 }
-return [dx,Math.min(14.4,dy),l]
-})
-}
-
-let starts=[[-6,goal?9:11],[6,goal?9:11],[-5,goal?4:3],[5,goal?4:3],[goal?-2:3,7.6]]
-return starts.map(([x,y],k)=>{
-let a=k%2?1:-1,p=[[0,x,y]]
-if(k==4){
-let delay=i>=12?(i==12&&who==2?.95:.15):goal?(i==9?.5:1.62):0
-p.push([delay+.01,x,y],[delay+1.86,0,-2.5])
-if(!pass)p=[[0,x,y],[.85,1.6,2.7],[1.6,0,-1.1],[3.4,...pos(paths[who],2.95)]]
-}else if(i>=12){
-let to=i==12?[[ -7,10],[10,12],[-6,6],who==2?[8,5]:[2,6]]:[[-3,11],[4,10],who==2?[-9,5]:[-2,5],[9,5]]
-p.push([1.65,...to[k]],[3.3,...(k<2?to[k]:[to[k][0]*.85,6.8])])
-}else if(goal){
-let dest=[
-[[-6,12],[9,12],[-10,5],[6,6]],
-[[-4,13],[7,12],[-1,5],[5,7]],
-[[-10,7],[10,12],[-2,5],[7,6]]][i-9][k]
-p.push([1.45,...[[-5,10],[5,11],[-8,5],[5,5]][k]],[3,...dest],[4.3,dest[0]*.85,dest[1]])
-}else if(pass){
-p.push([.9,k<2?a*5:a*6,k<2?10:i==8?1:2],[2,a*(k<2?4:6),k<2?8:3],[3.4,k%2?1:-4,k<2?10:7])
-}else{
-let sideRun=[2,3,5].includes(i)?-1:1,near=a==sideRun
-let [fx,fy]=pos(paths[who],3.4)
-p.push([.8,x,y],[1.75,k<2?a*5+sideRun:near?a*(i==1||i==3?8:6):a*3,k<2?8:1],[3.4,k<2?(near?fx*.9:fx*.28):near?fx+a:fx*.5,k<2?fy+1:fy-(near?2:4)])
-}
-return [...(active?pos(p,t):starts[k]),['S','S','C','C','B'][k]]
-})}
 function draw(){
-$('info').textContent=active?'Simulation 2–2 + blitz · '+(goal?['H attire la safety, milieu libre','Safety profonde, courte vers X','Safety sur H, fond libre',who==2?'Courte sur Y, safety sur Z':'Courte intérieure, Y libre',who==2?'Les outs ouvrent le milieu':'La courte ferme X'][i-9]:pass?'Couverture courte et pression sur Hiba':'Contain et poursuite après la remise'):'Défense fixe · active-la pour voir une réaction possible.'
-if(scheme)$('info').textContent=(active?'Simulation · ':'Défense fixe · ')+(scheme<=2?'M = marquage individuel':'C = courte')+([2,5].includes(scheme)?' · S = safety':' · B = blitz')+(active&&pass&&release>1.85&&![2,5].includes(scheme)?' · Attention, blitz avant le lancer.':'')
+$('info').textContent=schemes[scheme].name+' · '+(active?'Simulation animée, réaction indicative':'Placement fixe · animation désactivée')
 let X=x=>275+20*d*x,Y=y=>315-20*y,pt=([x,y])=>X(x)+','+Y(y)
 let s='<defs>'+[...colors,'#ff738a','#ffda32'].map((c,k)=>'<marker id="m'+k+'" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="'+c+'"/></marker>').join('')+'</defs>'
 function line(p,c,w=3,dash='',end=''){s+='<polyline points="'+p.map(pt).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" '+(end!==''?'marker-end="url(#m'+end+')"':'')+'/>'}
@@ -225,21 +195,35 @@ if(goal)s+='<rect x="25" y="15" width="500" height="200" fill="#185854"/>'
 for(let y=-5;y<=15;y+=5){line([[-12.5,y],[12.5,y]],y==0?'#fff':goal&&y==5?'#7cf49a':'#467079',y==0?2:1);label(11.4,y+.42,y==0?'LOS':goal&&y==5?'BUT':y,'#cce3e6',11)}
 for(let x of [-12.5,12.5])line([[x,-7],[x,15]],'#abcacb',2)
 label(0,12.8,goal?'END ZONE':'↑  SENS DU JEU','#b1d6d4')
-if(![2,5].includes(scheme))line([[goal?-2:3,7.6],[0,-3.1]],'#ff738a',2,'6 5',5)
+if(schemes[scheme].rush&&showRoutes){let b=defensiveStarts().find(q=>q[2]==='B');line([b.slice(0,2),[0,-3.1]],'#ff738a',2,'6 5',5)}
 for(let [x,y,l] of defense()){
 s+='<path transform="translate('+X(x)+' '+Y(y)+')" d="M0 -17L17 0L0 17L-17 0Z" fill="#802e4d" stroke="#ff91a3" stroke-width="2"/>';label(x,y,l)}
-paths.forEach((p,k)=>{if(k)line(p.map(q=>q.slice(1)),colors[k],k==who?4:2.4,k==3&&i==8?'6 4':'',k)})
-let ball=[[0,0,0],[.35,0,-3.1],...(pass?[...(i==8?[[.8,-.55,-3.85],[1,0,-3.1]]:[]),[release,0,-3.1],[catchT,...pos(paths[who],catchT)]]:[paths[who][1+(i==4?1:0)]])]
-line(ball.map(q=>q.slice(1)),'#ffda32',3,'4 5',6)
+paths.forEach((p,k)=>{if(k&&showRoutes)line(p.map(q=>q.slice(1)),colors[k],k==who?4:2.4,k==3&&i==8?'6 4':'',k)})
+let ball=[[0,0,0],[.35,0,-3.1],...(pass?[...(i==8?[[.8,-.55,-3.85],[1,0,-3.1]]:[]),[release,0,-3.1],[catchT,...pos(paths[who],catchT)]]:[[.8,...pos(paths[who],.8)]])]
+if(showRoutes)line(ball.map(q=>q.slice(1)),'#ffda32',3,'4 5',6)
 paths.forEach((p,k)=>{let [x,y]=pos(p,t);s+='<rect x="'+(X(x)-21)+'" y="'+(Y(y)-11)+'" width="42" height="22" rx="11" fill="'+colors[k]+'"/>';label(x,y,names[k],'#08262d',names[k].length>5?9:12)})
 let [x,y]=t>=(pass?catchT:.8)?pos(paths[who],t):pos(ball,t)
 s+='<ellipse cx="'+(X(x)+11)+'" cy="'+(Y(y)-11)+'" rx="8" ry="5" fill="#ffda32" stroke="#251d14" stroke-width="2"/>'
-$('field').innerHTML=s;$('seek').value=t;$('time').textContent=t.toFixed(2)+' s';$('go').textContent=run?'Ⅱ Pause':'▶ Lire'}
+$('field').innerHTML=s;$('field').setAttribute('role','img');$('field').setAttribute('aria-label',plays[i][0]+' '+plays[i][1]+' — '+schemes[scheme].name+' — '+t.toFixed(2)+' secondes');$('seek').value=t;$('time').textContent=t.toFixed(2)+' s';$('go').textContent=run?'Ⅱ Pause':'▶ Lire'}
 $('go').onclick=()=>{if(t>=end)t=jet?-.85:0;run=!run;draw()}
 $('flip').onclick=()=>{d*=-1;choose(i,true)}
 $('seek').oninput=e=>{run=false;t=+e.target.value;draw()}
-$('reset').onclick=()=>choose(i)
+$('reset').onclick=()=>choose(i,true)
 $('pick').onchange=e=>choose(+e.target.value)
 function tick(now){if(run){t=Math.min(end,t+(now-last)*$('speed').value/1000);if(t>=end)run=false;draw()}last=now;requestAnimationFrame(tick)}
-choose(0);document.documentElement?.classList.add("live");requestAnimationFrame(tick)
-</script></html>
+function setDefenseButton(){ $('def').classList.toggle('on',active);$('def').textContent=active?'Désactiver la défense':'Activer la défense';$('def').setAttribute('aria-pressed',String(active)); }
+$('def').onclick=()=>{active=!active;setDefenseButton();draw()};
+$('scheme').onchange=e=>{scheme=e.target.value;choose(i,true);refreshAdvice()};
+$('situation').onchange=e=>{situation=e.target.value;refreshAdvice()};
+$('reaction').onchange=e=>{reaction=e.target.value;choose(i,true);refreshAdvice()};
+$('stepback').onclick=()=>{run=false;t=Math.max(+ $('seek').min,t-.25);draw()};$('stepnext').onclick=()=>{run=false;t=Math.min(end,t+.25);draw()};
+$('routes').onclick=()=>{showRoutes=!showRoutes;$('routes').textContent=showRoutes?'Masquer tracés':'Afficher tracés';$('routes').setAttribute('aria-pressed',String(showRoutes));draw()};
+$('focus').onclick=()=>{let f=document.body.classList.toggle('fieldfocus');$('focus').textContent=f?'✕ Quitter terrain':'⛶ Terrain';$('focus').setAttribute('aria-pressed',String(f));window.scrollTo(0,0)};
+let log=[];let canStore=true;try{let data=JSON.parse(localStorage.getItem('uir-bulldogs-log-v1')||'[]');if(Array.isArray(data))log=data.filter(x=>x&&typeof x==='object');}catch(e){canStore=false;}
+function persist(){try{localStorage.setItem('uir-bulldogs-log-v1',JSON.stringify(log));}catch(e){canStore=false;} $('logstatus').textContent=canStore?'Journal enregistré sur cet appareil.':'Stockage indisponible : exporte avant de fermer.';}
+function renderLog(){let gains=log.filter(x=>x.yards!==''&&Number.isFinite(Number(x.yards)));let avg=gains.length?(gains.reduce((a,x)=>a+Number(x.yards),0)/gains.length).toFixed(1):'—';$('logsummary').textContent=log.length+' appels · '+log.filter(x=>x.result==='TD').length+' TD · '+log.filter(x=>x.result==='First down').length+' first downs · '+avg+' yd/appel renseigné';let tbody=$('logrows');tbody.replaceChildren();if(!log.length){let tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Aucun play enregistré.';tr.append(td);tbody.append(tr);return;}log.forEach((x,k)=>{let tr=document.createElement('tr');[x.play,x.defense,x.result,x.yards===''?'—':x.yards,x.note].forEach(v=>{let td=document.createElement('td');td.textContent=v??'';tr.append(td)});let td=document.createElement('td'),b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Supprimer cet appel');b.onclick=()=>{log.splice(k,1);persist();renderLog()};td.append(b);tr.append(td);tbody.append(tr)});}
+$('saveplay').onclick=()=>{let y=$('yards');if(y.value!==''&&!y.checkValidity()){y.reportValidity();return;}log.unshift({date:new Date().toISOString(),play:plays[i][0],defense:schemes[scheme].name,situation,reaction,side:d===1?'normal':'miroir',result:$('outcome').value,yards:y.value,note:$('observation').value});persist();renderLog();y.value='';$('observation').value='';};
+$('clearlog').onclick=()=>{if(confirm('Effacer tous les appels enregistrés sur cet appareil ?')){log=[];persist();renderLog();}};
+$('export').onclick=()=>{let columns=['date','play','defense','situation','reaction','side','result','yards','note'];let q=v=>'"'+String(v??'').replace(/^[=+@\-](?!\d)/,"'$&").replaceAll('"','""')+'"';let csv='\ufeff'+[columns.join(';'),...log.map(x=>columns.map(c=>q(x[c])).join(';'))].join('\r\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='UIR-BULLDOGS-journal.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+choose(0);setDefenseButton();refreshAdvice();renderLog();requestAnimationFrame(tick)
+</script></body></html>
