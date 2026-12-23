@@ -11,10 +11,10 @@
 <div class="settings"><label>Défense observée<select id="scheme"><option value="22">2–2 + blitz · zone</option><option value="man">1 contre 1 + blitz · man</option><option value="13">3–1 + blitz · zone</option><option value="31">1–3 + blitz · zone</option><option value="23">2–3 · sans blitz</option><option value="32">3–2 · sans blitz</option><option value="man5">1 contre 1 · sans blitz</option></select></label><label>Situation<select id="situation"><option value="normal">Jeu courant</option><option value="short">Courte distance (1–3 yd)</option><option value="long">Longue distance (8+ yd)</option><option value="goal">End zone / passe obligatoire</option></select></label><label>Comportement<select id="reaction"><option value="base">Standard</option><option value="wide">Contain large / extérieur</option><option value="inside">Intérieur serré</option></select></label></div>
 <div id="scout" class="scout"></div><div id="rec" class="recgrid"></div><p class="muted" id="recfoot">Hypothèses de coaching, pas des probabilités de réussite. Confirmer la couverture après le snap.</p>
 </section><nav id="menu" aria-label="Tous les plays"></nav><main><article><div class=bar><select id=pick aria-label="Choisir le jeu"></select><button id=flip>Miroir ⇄</button><button id=focus aria-pressed="false">⛶ Terrain</button></div>
-<div class=bar style="margin-top:10px"><button id=def aria-pressed=false>Activer la défense</button><label id=target>Cible <select id=wr><option>REO</option><option>Nada</option></select></label></div>
+<div class=bar style="margin-top:10px"><button id=def aria-pressed=false>Activer la défense</button></div>
 <div class="bar" style="margin-top:8px"><button id="callrun">Run</button><button id="callpass">Passe</button><button id="vision" aria-pressed="false">Vision QB</button><span style="font-size:13px">Point de vue de Hiba</span></div>
 <div class="bar" style="margin:8px 0"><label>Appuis <select id="feet"><option value="auto">Auto</option><option value="0">Sur place</option><option value="-1">À gauche</option><option value="1">À droite</option></select></label><label>Blitz <select id="rush"><option value="5.7">Standard</option><option value="7.4">Rapide</option><option value="4.6">Tardif</option></select></label></div><div id="eyes" hidden><div class="bar"><button id="autoeye">Auto</button><input id="turn" type="range" min="-180" max="180" value="0" aria-label="Tourner le regard de Hiba" style="flex:1;min-width:80px"><strong id="degrees"></strong></div><small>Auto · Panorama élargi pour voir les quatre partenaires. Glisse pour viser manuellement.</small></div>
-<div class="bar" style="margin:10px 0"><label>Center <select id="pivot"><option>Ghita</option><option>Oumnia</option></select></label></div><div hidden id="roster"><div class="bar" style="margin-bottom:10px"><label>X <select id="slot3"></select></label><label>Y <select id="slot2"></select></label><label>Z <select id="slot4"></select></label><label>Cible <select id="aimRole"></select></label></div></div><div id="fan" hidden><div class="bar" style="margin:10px 0"><label>X <select id="runner"><option>Maissae</option><option>Kyra</option></select></label><label>Y / Z <select id="pair"><option value="REO">REO / Nada</option><option value="Nada">Nada / REO</option></select></label><label id="choice">Cible <select id="read"><option>C · Oumnia</option><option>Y · REO</option><option>Z · Nada</option></select></label></div><button id="otherFan"></button></div><div id=info style="font-size:14px;margin-top:6px"></div><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><svg viewBox="0 0 550 465" id=field></svg>
+<div class="bar" style="margin:10px 0"><label>Center <select id="pivot"><option>Rita</option><option selected>Oumnia</option></select></label><label>WR <select id="wr"><option value="REO">Riham (REO)</option><option>Nada</option></select></label><label>RB <select id="runner"><option>Maissae</option><option>Kyra</option></select></label></div><label id="routeBox" hidden>Tracé WR <select id="routeWR"><option>X</option><option>Y</option></select></label><div hidden id="roster"><div class="bar" style="margin-bottom:10px"><label>Cible <select id="aimRole"></select></label></div></div><div id="fan" hidden><div class="bar" style="margin:10px 0"><label id="choice">Cible <select id="read"><option>C · Oumnia</option><option>Y · REO</option><option>Z · Nada</option></select></label></div><button id="otherFan"></button></div><div id=info style="font-size:14px;margin-top:6px"></div><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><svg viewBox="0 0 550 465" id=field></svg>
 <div class=bar><button id=go class=on>▶ Lire</button><button id=reset>↺ Départ</button><select id=speed aria-label=Vitesse><option value=".5">× 0,5</option><option value="1">× 1</option><option value=".25">× 0,25</option></select><strong id=time></strong></div>
 <input id=seek type=range min=0 max=3.4 step=.01 value=0 aria-label=Temps>
 <div id="sense" hidden style="font-size:14px;padding:6px 0"></div><aside id="compare" style="font-size:14px"></aside><details style="margin:8px 0"><summary style="font-size:14px">Comment lire la simulation ?</summary><p>Auto compare trois déplacements sur la passe choisie. Hiba sécurise le snap et replace ses appuis avant de lancer. Un sack est simulé si la blitzeuse arrive à moins de 0,82 yd avant le lâcher. Après le lâcher, une passe basse à portée de bras peut être déviée sans contact avec Hiba. Les seuils sont illustratifs. La couverture et la précision du lancer restent à juger.</p><p>La vue panoramique élargit les côtés et espace les partenaires proches. Les distances exactes se lisent sur la vue du dessus. Les numéros de maillot sont illustratifs.</p></details><div id=key></div><div class="bar quickbar"><button id="stepback">− 0,25 s</button><button id="stepnext">+ 0,25 s</button><button id="routes" aria-pressed="true">Masquer repères</button></div></article><section id=notes></section></main>
@@ -47,26 +47,26 @@ const concepts=[
 ['Triple Post · 5 In',2,'Y coupe sous les trois posts. Si une courte reste dans le couloir, ne force pas. Les posts demandent du temps. Utilise Miroir pour inverser le bunch.',[[0,0],[0,7],[5,13]],[[-10,-1],[-10,5],[-5,5]],[[-6,-1],[-6,5],[-1,11]],[[-8,0],[-8,7],[-3,13]]],
 ['All Hitch',1,'Si les courtes reculent, lance dès que C ou Y se retourne. Si elles restent devant, évite la passe arrêtée.',[[0,0],[-1,6],[-2,4.5]],[[10,0],[10,6],[8,5]],[[-10,0],[-8,5]],[[2.5,0],[3,6],[4,4.5]]]
 ]
-let fixedCenter=false
+
 const center=()=>$('pivot').value
 const letters=['QB','C','Y','X','Z']
-let lineup=['Hiba','','REO','Maissae','Nada'],aimRole=1
-$('pivot').onchange=()=>{fixedCenter=true;choose(i,true);refreshAdvice()}
+let aimRole=1
+for(const id of ['pivot','wr','runner','routeWR','read'])$(id).onchange=()=>{choose(i,true);refreshAdvice()}
 $('aimRole').onchange=e=>{aimRole=+e.target.value;choose(i,true)}
-for(let k of [2,3,4])$('slot'+k).onchange=e=>{
- let v=e.target.value,h=lineup.indexOf(v)
- if(h>1)lineup[h]=lineup[k]
- lineup[k]=v;choose(i,true)
-}
+
+
+
+
+
 function extraPlay(j){
- $('target').hidden=true
+ 
  let [title,preferred,hint,...routes]=concepts[j-17]
- names=lineup.slice();names[1]=center()
- for(let k of [2,3,4]){
- let sel=$('slot'+k)
- sel.innerHTML=['REO','Nada','Maissae','Kyra'].map(n=>'<option>'+n+'</option>').join('')
- sel.value=names[k]
- }
+ names=['Hiba',center(),$('wr').value,$('runner').value,$('wr').value==='REO'?'Nada':'REO']
+
+
+
+
+
  who=aimRole
  $('aimRole').innerHTML=[1,2,3,4].map(k=>'<option value="'+k+'">'+letters[k]+' · '+names[k]+'</option>').join('')
  $('aimRole').value=who
@@ -81,11 +81,18 @@ function extraPlay(j){
  $('key').textContent=names.map((n,k)=>letters[k]+' · '+n).join('   /   ')
  $('notes').innerHTML='<small>PASS · '+(d<0?'MIROIR':'SPREAD / TRIPS')+'</small><h2>'+plays[j][0]+' · '+title+'</h2><aside><b>Hiba → '+names[who]+' · '+letters[who]+'</b><br>'+hint+'</aside><p>'+warning+'</p><b>Snap · 0 s &nbsp; / &nbsp; Lancer · '+release.toFixed(2)+' s &nbsp; / &nbsp; Catch visé · '+catchT.toFixed(2)+' s</b><p>Hiba à 3,1 yd derrière le centre. C fait le snap et libère le couloir du blitz.</p>'+routes.map((r,k)=>'<p><b>'+letters[k+1]+' · '+names[k+1]+'</b> '+r.map(([x,y])=>(x?Math.abs(x)+(x*d<0?' G':' D'):'axe')+' / '+(y===0?'LOS':y+' yd')).join(' → ')+'</p>').join('')+'<small>Écart depuis l’axe / profondeur depuis la LOS. G et D vus par Hiba.</small>'
 }
+function personalize(s,j){
+ if(j>=15)return s
+ const mainRB=[2,3,5].includes(j)?'Kyra':'Maissae',mainWR=(j===12||j===13)&&$('routeWR').value==='Y'?'Nada':'REO'
+ const rb=$('runner').value,wr=$('wr').value
+ return s.replace(/Maissae|Kyra|REO|Nada/g,v=>v==='Maissae'||v==='Kyra'?v===mainRB?rb:rb==='Kyra'?'Maissae':'Kyra':v===mainWR?wr:wr==='REO'?'Nada':'REO')
+}
 function finishRoster(){
  let n=center()
  names[1]=n;
  if(i<17){
- let adapt=s=>s.replace(/Ghita|Oumnia/g,n).replace('d’'+n,n==='Oumnia'?'d’Oumnia':'de '+n)
+ let adapt=s=>personalize(s,i).replace(/Ghita|Oumnia/g,n).replace('d’'+n,n==='Oumnia'?'d’Oumnia':'de '+n)
+ names=names.map(adapt)
  $('notes').innerHTML=adapt($('notes').innerHTML)
  $('key').innerHTML=adapt($('key').innerHTML)
  $('read').options[0].textContent='C · '+n
@@ -97,20 +104,20 @@ function finishRoster(){
 concepts.forEach(([name],k)=>plays.push(['P'+(11+k),name,222]))
 let active=true,end=3.4,showRoutes=true,scheme='22',situation='normal',reaction='base'
 $('def').onclick=()=>{active=!active;$('def').className=active?'on':'';$('def').textContent=active?'Désactiver la défense':'Activer la défense';$('def')['ariaPressed']=String(active);draw()}
-$('wr').onchange=()=>choose(i,true)
+
 let i=0,d=1,t=0,run=false,last=0
 plays.forEach(([c,n],j)=>{$('menu').innerHTML+='<button onclick="choose('+j+')">'+c+'</button>';$('pick').add(new Option(c+' · '+n,j))})
 function side(s){return d==1?s:s.replace(/droit(e)?|gauche/g,(m,e,offset,str)=>m=='gauche'?(/(?:à |vers la |la |courte |safety |moitié )$/.test(str.slice(0,offset))?'droite':'droite'):'gauche')}
 const colors=['#ffe183','#76e2ee','#c6adff','#7cf49a','#ffab72']
 let paths,names,jet,pass,who,release,catchT,goal
-function choose(j,keep=false){if(!fixedCenter)$('pivot').value=j>=15?'Oumnia':'Ghita';gaze=null;
-if(!keep&&i!=j)$('wr').value=j==9?'Nada':'REO'
+function choose(j,keep=false){gaze=null;$('routeBox').hidden=j!==12&&j!==13;
+
 let previousPlay=i;i=j;run=false;jet=j==4||j==5;pass=j>=7;goal=j>=9&&j<15;who=pass?(j==11?4:2):[2,3,5].includes(j)?4:3
 release=[1.05,1.32,1.42,1.52,1.45][j-7];catchT=release+.48
 t=jet?-.85:0;$('seek').min=t;$('pick').value=j
 Array.from($('menu').children).forEach((b,k)=>b.className=k==j?'on':'')
-end=goal?4.3:3.4;$('seek').max=end;$('target').hidden=!pass
-names=['Hiba','Ghita',pass?$('wr').value:'REO','Maissae','Kyra']
+end=goal?4.3:3.4;$('seek').max=end
+names=['Hiba','Ghita','REO','Maissae','Kyra']
 $('roster').hidden=j<17;$('fan').hidden=j<15||j>16;if(j>=17){if(j!==previousPlay)aimRole=concepts[j-17][1];extraPlay(j);finishRoster();return}if(j>=15){fanPlay(j);finishRoster();return}
 if(goal){red(j);finishRoster();return}
 let m=jet?[[-.85,-7,-5],[0,-3.4,-5]]:[[0,-2.4,-4.5]],k=[[0,2.4,-4.5]]
@@ -133,11 +140,11 @@ $('notes').innerHTML='<small>'+(j==1?'WIDE':j==11?'OPEN':jet?'JET':'SPLIT')+' / 
 $('key').innerHTML='● UIR &nbsp; ◇ Défense &nbsp; 🟡 Ballon &nbsp; ··· Passe ou remise<br>↑ Attaque · lignes tous les 5 yd · G/D depuis Hiba. Temps indicatifs. '+(jet?'La motion commence avant 0. ':'')+'Le mouvement après catch ou handoff illustre un espace possible.'
 finishRoster()}
 function pos(p,u){for(let k=1;k<p.length;k++){let [a,x,y]=p[k-1],[b,X,Y]=p[k];if(u<=b){let r=Math.max(0,(u-a)/(b-a));return [x+(X-x)*r,y+(Y-y)*r]}}return p.at(-1).slice(1)}
-$('runner').onchange=$('pair').onchange=$('read').onchange=()=>choose(i,true)
+
 $('otherFan').onclick=()=>{if(i===15)$('read').selectedIndex=0;choose(i===15?16:15,true)}
 function fanPlay(j){
- $('target').hidden=true
- const screen=j===15, X=$('runner').value,Y=$('pair').value,Z=Y==='REO'?'Nada':'REO'
+ 
+ const screen=j===15, X=$('runner').value,Y=$('wr').value,Z=Y==='REO'?'Nada':'REO'
  const out=d===1?'droite':'gauche',edge=d===1?'gauche':'droite'
  names=['Hiba','Oumnia',Y,X,Z]
  $('read').options[1].textContent='Y · '+Y;$('read').options[2].textContent='Z · '+Z
@@ -160,7 +167,7 @@ function fanPlay(j){
  $('key').textContent='X · '+X+'   /   C · Oumnia   /   Y · '+Y+'   /   Z · '+Z
 }
 function extra(j){
-const tri=j===12,deep=names[2]==='REO',side=d===1?'droite':'gauche',opp=d===1?'gauche':'droite'
+const tri=j===12,deep=$('routeWR').value==='X',side=d===1?'droite':'gauche',opp=d===1?'gauche':'droite'
 names=['Hiba','Ghita','REO','Maissae','Nada']
 who=deep?2:4
 const X=tri?[[0,-7.2,-.4],[.55,-6,2.3],[1,-4.5,4.6],[1.4,-2.6,6.3],[1.8,-.3,7.4],[2.2,2,8.9],[2.6,4.5,9.7],[3.1,7.8,10.2]]:[[0,2.3,-.4],[1.3,2,6.9],[1.55,1.5,7.5],[1.88,.4,6.2]],
@@ -172,7 +179,7 @@ release=tri?(deep?2.23:1.35):(deep?1.34:1.32)
 catchT=tri?(deep?3.1:2.05):(deep?1.88:2.04)
 const [x,y]=pos(paths[who],catchT)
 paths[who]=paths[who].filter(p=>p[0]<catchT).concat([[catchT,x,y]])
-$('notes').innerHTML='<small>UIR BULLDOGS • END ZONE • 5 YD</small><h2>'+plays[j][0]+' · '+plays[j][1]+'</h2><aside><b>Hiba → '+names[who]+'</b><br>'+(tri?(deep?'Si la courte mord sur Nada et que la safety reste avec Maissae, trouve REO entre les deux. Il faut un blitz tardif.':'Si la courte rentre pour suivre REO, lance à Nada dès son out, avant la touche.'):(deep?'Si les deux courtes s’écartent sur les outs, REO revient face à toi au milieu.':'Si la courte ferme le milieu, lance devant Nada côté '+opp+'.'))+'</aside><p>Change la cible pour comparer les deux passes depuis la même formation. Le tracé de la cible s’arrête au catch.</p><p><b>Hiba · QB</b> À 3,1 yd derrière Ghita. '+(tri?'Lis la courte à '+side+'. Sous blitz rapide, cherche Nada tôt.':'Lis la courte à '+opp+'.')+'</p><p><b>REO · X</b> '+(tri?'À 7 yd à '+opp+', traverse en courbe vers la '+side+' au-dessus de Nada. Laisse Ghita finir son break avant de traverser son couloir.':'À 2 yd à '+side+', dépasse la goal line puis reviens dans le milieu, toujours dans l’end zone.')+'</p><p><b>Nada · Y</b> Départ à '+(tri?'3 yd à '+side:'4,5 yd à '+opp)+'. Out à 6 yd, montre les mains dès le break.</p><p><b>Ghita · C</b> Snap puis '+(tri?'out à 9 yd à '+opp:'hook profond dans l’axe')+'.</p><p><b>Maissae · Z</b> À '+(tri?'11 yd à '+side+', go vers le fond pour étirer la safety.':'5 yd à '+side+', out à 6 yd pour ouvrir le centre.')+'</p><b>Snap à 0 s · lancer à '+release+' s · catch à '+catchT+' s</b><p>'+(tri?'Si la safety reste entre X et Z, ne force pas la passe profonde.':'Si une safety descend au milieu, évite le hook couvert.')+'</p>'
+$('notes').innerHTML='<small>UIR BULLDOGS • END ZONE • 5 YD</small><h2>'+plays[j][0]+' · '+plays[j][1]+'</h2><aside><b>Hiba → '+names[who]+'</b><br>'+(tri?(deep?'Si la courte mord sur Nada et que la safety reste avec Maissae, trouve REO entre les deux. Il faut un blitz tardif.':'Si la courte rentre pour suivre REO, lance à Nada dès son out, avant la touche.'):(deep?'Si les deux courtes s’écartent sur les outs, REO revient face à toi au milieu.':'Si la courte ferme le milieu, lance devant Nada côté '+opp+'.'))+'</aside><p>Change le tracé WR pour comparer les deux passes depuis la même formation. Le tracé de la cible s’arrête au catch.</p><p><b>Hiba · QB</b> À 3,1 yd derrière Ghita. '+(tri?'Lis la courte à '+side+'. Sous blitz rapide, cherche Nada tôt.':'Lis la courte à '+opp+'.')+'</p><p><b>REO · X</b> '+(tri?'À 7 yd à '+opp+', traverse en courbe vers la '+side+' au-dessus de Nada. Laisse Ghita finir son break avant de traverser son couloir.':'À 2 yd à '+side+', dépasse la goal line puis reviens dans le milieu, toujours dans l’end zone.')+'</p><p><b>Nada · Y</b> Départ à '+(tri?'3 yd à '+side:'4,5 yd à '+opp)+'. Out à 6 yd, montre les mains dès le break.</p><p><b>Ghita · C</b> Snap puis '+(tri?'out à 9 yd à '+opp:'hook profond dans l’axe')+'.</p><p><b>Maissae · Z</b> À '+(tri?'11 yd à '+side+', go vers le fond pour étirer la safety.':'5 yd à '+side+', out à 6 yd pour ouvrir le centre.')+'</p><b>Snap à 0 s · lancer à '+release+' s · catch à '+catchT+' s</b><p>'+(tri?'Si la safety reste entre X et Z, ne force pas la passe profonde.':'Si une safety descend au milieu, évite le hook couvert.')+'</p>'
 $('key').innerHTML='X · REO &nbsp; Y · Nada &nbsp; C · Ghita &nbsp; Z · Maissae<br>Jaune · ballon &nbsp; Rose · défense &nbsp; Vert · goal line'
 }
 function red(j){
@@ -197,7 +204,7 @@ let x=u?B:A,h=u==0?B:u==1?A:'Maissae',z=u==2?A:'Maissae',left=d==1?'gauche':'dro
 $('notes').innerHTML='<small>END ZONE • 5 YD</small><h2>'+plays[j][0]+' · '+plays[j][1]+'</h2><aside><b>Hiba → '+A+'</b><br>'+[
 'Si la safety suit H et que la courte reste large, lance à X dès son retour vers le milieu. Si le rush arrive vite, cherche déjà X au hitch.',
 'Si la safety reste au fond et que la courte suit X dedans, vise H au retour vers le pylône avant. Si la courte reste au bord, cherche X tôt.',
-'Si la safety attaque H et que l’autre suit Ghita, Z traverse derrière elles. Si la safety reste profonde, privilégie X tôt.'][u]+'</aside><p>Le menu Cible échange les rôles de REO et Nada. P3, P4 et P5 montrent trois lectures de la même formation.</p><h3>Au snap</h3><p><b>Hiba · QB</b> à 3,1 yd derrière Ghita. Regarde la safety côté H puis la courte sous le tracé.</p><p><b>'+x+' · X</b> à 9 yd côté '+left+'. Hitch à 6 yd, pause puis in vers le milieu.</p><p><b>'+h+' · H</b> à 4 yd côté '+left+'. Vends le corner, replante puis reviens au front pylon.</p><p><b>Ghita · C</b> au centre. Snap puis diagonale vers le back pylon côté '+right+'. Laisse le couloir du rush libre.</p><p><b>'+z+' · Z</b> à 7 yd côté '+right+'. Trois pas dedans, monte puis longe le fond à 1 yd de la limite.</p><b>Timing indicatif</b><p>Snap à 0 s · lâcher à '+release+' s · catch à '+catchT+' s.</p>'+(u?'⚠ Lecture longue, uniquement si le blitz tarde. Sous pression immédiate, choisir X au hitch avant le développement du corner.':'Si la courte ferme la ligne de passe, ne force pas au milieu.')
+'Si la safety attaque H et que l’autre suit Ghita, Z traverse derrière elles. Si la safety reste profonde, privilégie X tôt.'][u]+'</aside><p>Le menu WR échange les rôles de REO et Nada. P3, P4 et P5 montrent trois lectures de la même formation.</p><h3>Au snap</h3><p><b>Hiba · QB</b> à 3,1 yd derrière Ghita. Regarde la safety côté H puis la courte sous le tracé.</p><p><b>'+x+' · X</b> à 9 yd côté '+left+'. Hitch à 6 yd, pause puis in vers le milieu.</p><p><b>'+h+' · H</b> à 4 yd côté '+left+'. Vends le corner, replante puis reviens au front pylon.</p><p><b>Ghita · C</b> au centre. Snap puis diagonale vers le back pylon côté '+right+'. Laisse le couloir du rush libre.</p><p><b>'+z+' · Z</b> à 7 yd côté '+right+'. Trois pas dedans, monte puis longe le fond à 1 yd de la limite.</p><b>Timing indicatif</b><p>Snap à 0 s · lâcher à '+release+' s · catch à '+catchT+' s.</p>'+(u?'⚠ Lecture longue, uniquement si le blitz tarde. Sous pression immédiate, choisir X au hitch avant le développement du corner.':'Si la courte ferme la ligne de passe, ne force pas au milieu.')
 $('key').innerHTML='X · Hitch / In &nbsp; H · Corner retour &nbsp; Z · Fond<br>Jaune · ballon &nbsp; Rose · défense &nbsp; Vert · goal line'
 }
 const schemes={
@@ -261,7 +268,7 @@ function recommendations(){
  if(situation==='short'&&reaction==='inside')opts=[[20,'Deux outs sous les verticales si les bords sont libres.'],opts[0]]
  if(situation==='short'&&reaction==='base'&&scheme==='31')opts=[[22,'Hitch devant les safeties si la courte se décale.'],[20,'Out à l’opposé de la courte.']]
  if(situation==='normal'&&reaction==='base'&&scheme==='23')opts=[[18,'Retour de C si la courte accompagne Y.'],opts[0]]
- return opts.slice(0,2);
+ return opts.slice(0,2).map(([j,why])=>[j,personalize(why,j)]);
 }
 function refreshAdvice(){
  $('defbadge').textContent=schemes[scheme].name;$('scout').textContent=schemes[scheme].read+' '+(reaction==='wide'?'Hypothèse : priorité extérieure.':reaction==='inside'?'Hypothèse : priorité intérieure.':'');
