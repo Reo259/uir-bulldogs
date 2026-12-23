@@ -1,4 +1,4 @@
-<!doctype html><html lang=fr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>UIR BULLDOGS · Playbook 5v5</title><link rel="canonical" href="https://reo259.github.io/uir-bulldogs/"><meta name="description" content="UIR Bulldogs · 15 plays animés de flag football 5v5, avec simulations défensives et recommandations.">
+<!doctype html><html lang=fr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>UIR BULLDOGS · Playbook 5v5</title><link rel="canonical" href="https://reo259.github.io/uir-bulldogs/"><meta name="description" content="UIR Bulldogs · 17 plays animés de flag football 5v5, avec simulations défensives et recommandations.">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:18px;background:#f1f3ef;color:#112d38;font:16px/1.5 system-ui}header,nav,.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1,h2,h3,p{margin:6px 0 12px}h1{letter-spacing:-1px}small,b,h3{color:#006857}small{font-weight:800;letter-spacing:1px}button,select{cursor:pointer;background:white;color:inherit;font:inherit;border:1px solid #c8d6d3;padding:8px 12px;border-radius:9px}.on,button:hover{background:#103642;color:white}main{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}article,section{background:white;padding:17px;border-radius:16px}article{align-self:start;position:sticky;top:6px}svg{width:100%;display:block;border-radius:10px;background:#0d3640;margin:10px 0}input{width:100%;accent-color:#008471}section{margin-top:12px}main section{margin:0}summary{font-size:19px;font-weight:bold;cursor:pointer}td,th{text-align:left;padding:6px;border-bottom:1px solid #ddd}table{width:100%;font-size:14px}aside{background:#e4f6eb;padding:12px;border-radius:8px;margin:10px 0}#key{font-size:14px}#notes{font-size:15px}nav button{padding:6px 11px;font-weight:bold} @media(max-width:780px){main{display:block}article{position:static}body{padding:8px}section,article{padding:11px}td,th{padding:3px}}@media print{nav,.bar,input,button,select{display:none}article{position:static}svg{print-color-adjust:exact}main{display:grid}section{break-inside:avoid}}
 
@@ -14,7 +14,7 @@
 <div class=bar style="margin-top:10px"><button id=def aria-pressed=false>Activer la défense</button><label id=target>Cible <select id=wr><option>REO</option><option>Nada</option></select></label></div>
 <div class="bar" style="margin-top:8px"><button id="callrun">Run</button><button id="callpass">Passe</button><button id="vision" aria-pressed="false">Vision QB</button><span style="font-size:13px">Point de vue de Hiba</span></div>
 <div class="bar" style="margin:8px 0"><label>Appuis <select id="feet"><option value="auto">Auto</option><option value="0">Sur place</option><option value="-1">À gauche</option><option value="1">À droite</option></select></label><label>Blitz <select id="rush"><option value="5.7">Standard</option><option value="7.4">Rapide</option><option value="4.6">Tardif</option></select></label></div><div id="eyes" hidden><div class="bar"><button id="autoeye">Auto</button><input id="turn" type="range" min="-180" max="180" value="0" aria-label="Tourner le regard de Hiba" style="flex:1;min-width:80px"><strong id="degrees"></strong></div><small>Auto · Panorama élargi pour voir les quatre partenaires. Glisse pour viser manuellement.</small></div>
-<div id=info style="font-size:14px;margin-top:6px"></div><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><svg viewBox="0 0 550 465" id=field></svg>
+<div id="fan" hidden><div class="bar" style="margin:10px 0"><label>X <select id="runner"><option>Maissae</option><option>Kyra</option></select></label><label>Y / Z <select id="pair"><option value="REO">REO / Nada</option><option value="Nada">Nada / REO</option></select></label><label id="choice">Cible <select id="read"><option>C · Oumnia</option><option>Y · REO</option><option>Z · Nada</option></select></label></div><button id="otherFan"></button></div><div id=info style="font-size:14px;margin-top:6px"></div><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><svg viewBox="0 0 550 465" id=field></svg>
 <div class=bar><button id=go class=on>▶ Lire</button><button id=reset>↺ Départ</button><select id=speed aria-label=Vitesse><option value=".5">× 0,5</option><option value="1">× 1</option><option value=".25">× 0,25</option></select><strong id=time></strong></div>
 <input id=seek type=range min=0 max=3.4 step=.01 value=0 aria-label=Temps>
 <div id="sense" hidden style="font-size:14px;padding:6px 0"></div><aside id="compare" style="font-size:14px"></aside><details style="margin:8px 0"><summary style="font-size:14px">Comment lire la simulation ?</summary><p>Auto compare trois déplacements sur la passe choisie. Hiba sécurise le snap et replace ses appuis avant de lancer. Un sack est simulé si la blitzeuse arrive à moins de 0,82 yd avant le lâcher. Après le lâcher, une passe basse à portée de bras peut être déviée sans contact avec Hiba. Les seuils sont illustratifs. La couverture et la précision du lancer restent à juger.</p><p>La vue panoramique élargit les côtés et espace les partenaires proches. Les distances exactes se lisent sur la vue du dessus. Les numéros de maillot sont illustratifs.</p></details><div id=key></div><div class="bar quickbar"><button id="stepback">− 0,25 s</button><button id="stepnext">+ 0,25 s</button><button id="routes" aria-pressed="true">Masquer repères</button></div></article><section id=notes></section></main>
@@ -38,7 +38,7 @@ const plays=[
 ['R7','Retour',333,'Maissae part à droite puis replante vers le demi-espace gauche.','B part franchement côté droit et la courte gauche recule.','B contient au centre ou le backside reste à plat. Pas de retour dans le trafic.','Si l’axe est fermé, rester sur R2. À retirer au moindre doute.'],
 ['P1','Flash',112,'Slant court de REO. Hiba garde les mains au ballon.','La courte monte sur le run ou reste extérieure.','Elle saute le slant ou B coupe la ligne de passe.','P4 contre levier intérieur. Ne pas lancer à travers B.'],
 ['P2','Écho',332,'Fake handoff à Maissae puis passe à REO sur un stop intérieur.','Les courtes réagissent aux mains de Hiba et le rush est lent.','Le fake libère une deuxième rusher.','P1 sans fake si Hiba doit précipiter son lancer.'],
-['P3','X · Hitch puis In',212],['P4','H · Front pylon',333],['P5','Z · Back line',333],['P6','Triangle',323],['P7','Double out',212],['P8','Quick Goal · Out',112]]
+['P3','X · Hitch puis In',212],['P4','H · Front pylon',333],['P5','Z · Back line',333],['P6','Triangle',323],['P7','Double out',212],['P8','Quick Goal · Out',112],['P9','Éventail · X puis run',222],['P10','Éventail · C / Y / Z',222]]
 let active=true,end=3.4,showRoutes=true,scheme='22',situation='normal',reaction='base'
 $('def').onclick=()=>{active=!active;$('def').className=active?'on':'';$('def').textContent=active?'Désactiver la défense':'Activer la défense';$('def')['ariaPressed']=String(active);draw()}
 $('wr').onchange=()=>choose(i,true)
@@ -49,12 +49,13 @@ const colors=['#ffe183','#76e2ee','#c6adff','#7cf49a','#ffab72']
 let paths,names,jet,pass,who,release,catchT,goal
 function choose(j,keep=false){gaze=null;
 if(!keep&&i!=j)$('wr').value=j==9?'Nada':'REO'
-i=j;run=false;jet=j==4||j==5;pass=j>=7;goal=j>=9;who=pass?(j==11?4:2):[2,3,5].includes(j)?4:3
+i=j;run=false;jet=j==4||j==5;pass=j>=7;goal=j>=9&&j<15;who=pass?(j==11?4:2):[2,3,5].includes(j)?4:3
 release=[1.05,1.32,1.42,1.52,1.45][j-7];catchT=release+.48
 t=jet?-.85:0;$('seek').min=t;$('pick').value=j
 Array.from($('menu').children).forEach((b,k)=>b.className=k==j?'on':'')
 end=goal?4.3:3.4;$('seek').max=end;$('target').hidden=!pass
 names=['Hiba','Ghita',pass?$('wr').value:'REO','Maissae','Kyra']
+$('fan').hidden=j<15;if(j>=15){fanPlay(j);updateCurrent();draw();return}
 if(goal){red(j);updateCurrent();draw();return}
 let m=jet?[[-.85,-7,-5],[0,-3.4,-5]]:[[0,-2.4,-4.5]],k=[[0,2.4,-4.5]]
 let right=[[1.65,4,-2.8],[2.4,8,0],[3.4,10,5]],left=right.map(([a,x,y])=>[a,-x,y])
@@ -76,6 +77,32 @@ $('notes').innerHTML='<small>'+(j==1?'WIDE':j==11?'OPEN':jet?'JET':'SPLIT')+' / 
 $('key').innerHTML='● UIR &nbsp; ◇ Défense &nbsp; 🟡 Ballon &nbsp; ··· Passe ou remise<br>↑ Attaque · lignes tous les 5 yd · G/D depuis Hiba. Temps indicatifs. '+(jet?'La motion commence avant 0. ':'')+'Le mouvement après catch ou handoff illustre un espace possible.'
 updateCurrent();draw()}
 function pos(p,u){for(let k=1;k<p.length;k++){let [a,x,y]=p[k-1],[b,X,Y]=p[k];if(u<=b){let r=Math.max(0,(u-a)/(b-a));return [x+(X-x)*r,y+(Y-y)*r]}}return p.at(-1).slice(1)}
+$('runner').onchange=$('pair').onchange=$('read').onchange=()=>choose(i,true)
+$('otherFan').onclick=()=>{if(i===15)$('read').selectedIndex=0;choose(i===15?16:15,true)}
+function fanPlay(j){
+ $('target').hidden=true
+ const screen=j===15, X=$('runner').value,Y=$('pair').value,Z=Y==='REO'?'Nada':'REO'
+ const out=d===1?'droite':'gauche',edge=d===1?'gauche':'droite'
+ names=['Hiba','Oumnia',Y,X,Z]
+ $('read').options[1].textContent='Y · '+Y;$('read').options[2].textContent='Z · '+Z
+ $('choice').hidden=screen
+ $('otherFan').textContent=screen?'Comparer avec P10 · Oumnia':'Comparer avec P9 · '+X
+ who=screen?3:[1,2,4][$('read').selectedIndex]
+ release=[0,1.1,1.58,.64,1.72][who]
+ catchT=[0,1.63,2.28,1.21,2.62][who]
+ end=4.3;$('seek').max=end
+ const c=[[0,0,0],[.93,0,3.7],[1.63,3.6,3.7],[2.5,7.5,3.7]]
+ const y=[[0,5,-.5],[1,5,4.7],[2.28,.65,9.4],[3.2,-3,13]]
+ const x=[[0,-10,-.5],[.83,-10,-2.28],[1.21,-10,-2.28]]
+ const z=[[0,10.6,-.5],[2.62,10.6,12.3],[3,10.6,14.1]]
+ if(screen)x.push([1.62,-10.4,-1.1],[2.34,-10.7,2.6],[3.28,-8.2,7.4],[4.3,-8,13])
+ else x.push([2.7,-10.8,3.6])
+ if(who===1)c.splice(3,1,[2.05,5,4.3],[3.55,5.4,12])
+ paths=[[[0,0,-3.1]],c,y,x,z]
+ const ideas=['','Si la courte suit Y vers le fond, vise Oumnia à la sortie du out.','Si la courte saute sur Oumnia et que la safety laisse le milieu libre, vise Y sur le post.','Si la défenseuse de X recule, lance vite. Si elle attaque déjà X, renonce à la passe.','Vise Z uniquement si elle dépasse sa défenseuse sans aide profonde et que le blitz te laisse le temps.']
+ $('notes').innerHTML='<small>ÉVENTAIL · MÊME FORMATION</small><h2>'+plays[j][0]+' · '+(screen?'Catch & run':'Lecture C / Y / Z')+'</h2><aside><b>Hiba → '+names[who]+'</b><br>'+ideas[who]+'</aside><p>Snap à 0 s · lancer à '+release.toFixed(2)+' s · catch visé à '+catchT.toFixed(2)+' s.</p><p><b>X · '+X+'</b> Très large à '+edge+', recule de deux pas et présente les mains. '+(screen?'Sécurise la balle avant de remonter le bord. Un seul cut si le contain déborde.':'Montre les mains pour vendre P9 puis libère le bord.')+'</p><p><b>C · Oumnia</b> Snap, libère le couloir du rush, monte à 3,7 yd puis out à '+out+'. Tourne les épaules vers Hiba.</p><p><b>Y · '+Y+'</b> Slot à '+out+', monte à 5 yd puis post vers le milieu. Passe au-dessus du tracé d’Oumnia sans écran.</p><p><b>Z · '+Z+'</b> Tout à '+out+', go le long de la touche. Garde de la marge pour le catch.</p><p><b>Hiba</b> '+(screen?'Passe courte en profondeur, mais environ 10 yd en largeur. À tester avec les deux RB. Catch derrière la LOS, à exclure en no-run zone.':'Oumnia en priorité. Choisis une seule alternative avant le snap, Y ou Z. Sous blitz rapide, privilégie le out court. Les trois cibles sont des scénarios séparés.')+'</p>'
+ $('key').textContent='X · '+X+'   /   C · Oumnia   /   Y · '+Y+'   /   Z · '+Z
+}
 function extra(j){
 const tri=j===12,deep=names[2]==='REO',side=d===1?'droite':'gauche',opp=d===1?'gauche':'droite'
 names=['Hiba','Ghita','REO','Maissae','Nada']
@@ -160,7 +187,7 @@ function defense(){
  });
 }
 function updateCurrent(){
- let old=$('currentfit');if(old)old.remove();let el=document.createElement('div');el.id='currentfit';el.className='currentfit';let chosen=recommendations().find(q=>q[0]===i);el.textContent=(chosen?'Conseillé pour la situation : '+chosen[1]:situation==='goal'&&i<7?'⚠ Course : ne pas appeler en zone de passe obligatoire.':situation==='goal'&&i<9?'Passe courte possible selon règlement ; le dessin ne montre pas l’end zone.':'Autre option pour cette configuration. Vérifie la réaction de la défense.');$('notes').prepend(el);
+ let old=$('currentfit');if(old)old.remove();let el=document.createElement('div');el.id='currentfit';el.className='currentfit';let chosen=recommendations().find(q=>q[0]===i);el.textContent=(situation==='goal'&&i>=15?'Choisis P3 à P8 pour l’end zone. P9 reçoit derrière la LOS.':chosen?'Conseillé pour la situation : '+chosen[1]:situation==='goal'&&i<7?'⚠ Course : ne pas appeler en zone de passe obligatoire.':situation==='goal'&&i<9?'Passe courte possible selon règlement ; le dessin ne montre pas l’end zone.':'Autre option pour cette configuration. Vérifie la réaction de la défense.');$('notes').prepend(el);
 }
 function recommendations(){
  let opts=schemes[scheme][situation].map(q=>q.slice());
@@ -173,6 +200,8 @@ function recommendations(){
  if(situation==='goal'&&reaction==='base'&&scheme==='man5')opts=[[12,'Si la safety suit la verticale, cherche REO sur la traversée.'],[13,'Nada sur le out si sa défenseuse protège le milieu.']];
  if(situation!=='goal'&&reaction==='wide')opts=[[1,'Si Kyra attire la défenseuse au large, Maissae remonte dans le couloir intérieur.'],[7,'Si le blitz coupe la course, cherche le slant rapide dès le break.']];
  if(situation!=='goal'&&reaction==='inside')opts=[[0,'Maissae prend le bord si la courte se resserre.'],[2,'Si le premier côté est couvert, tester Kyra sur l’autre bord.']];
+ if(situation==='short'&&reaction==='base'&&['22','23','32'].includes(scheme))opts=[[16,'Oumnia en out si la courte recule avec Y.'],opts.find(v=>v[0]!==16)]
+ if(situation==='normal'&&reaction==='inside'&&['22','31','23'].includes(scheme))opts=[opts[0],[15,'Passe à X puis course si le bord est libre et la courte reste dedans.']]
  return opts.slice(0,2);
 }
 function refreshAdvice(){
@@ -235,7 +264,7 @@ function model(){
  let options=pass?[trial(0),trial(-1),trial(1)]:[trial(0)]
  let best=options.reduce((a,b)=>a.score>=b.score?a:b)
  let mode=$('feet').value
- if(!pass||!rush)best=options[0]
+ if(!pass||!rush||i===15)best=options[0]
  sim=mode==='auto'||!pass?best:options.find(o=>o.side===Number(mode)*d)||options[0]
  sim.blocked=!!best.fail;sim.best=best.side;sim.base=options[0].fail
  paths[0]=sim.q;end=sim.stop;$('seek').max=end;t=Math.min(t,end)
