@@ -87,7 +87,7 @@ main{display:block;margin-top:10px}article,section{padding:11px}
 <div id="scout" class="scout"></div><div id="rec" class="recgrid"></div><p class="muted" id="recfoot">Confirme la couverture après le snap. Les recommandations sont indicatives.</p>
 </div></section><nav id="menu" aria-label="Tous les plays"></nav><button id="feature" style="width:100%;background:#0b3940;color:#87ffe0;margin-top:8px">▶ P19 · China &nbsp; / &nbsp; Bunch · Backside Wheel</button><button style="width:100%;margin-top:6px" onclick="film=true;qb=false;japan();changeView();document.getElementById('film').scrollIntoView({block:'center'})">▶ P18 · Japan / Goal Line Cross</button><main><article><div class=bar><select id=pick aria-label="Choisir le jeu"></select><button id=flip>Miroir ⇄</button><button id=focus aria-pressed="false">⛶ Terrain</button></div>
 <div class=bar style="margin-top:10px"><button id=def aria-pressed=false>Activer la défense</button></div>
-<div class="bar" style="margin-top:8px"><button id="callrun">Run</button><button id="callpass">Passe</button><button id="angle" class="on">Vue vidéo</button><button id="flat">Plan</button><button id="vision" aria-pressed="false">Vision QB</button></div>
+<div class="bar" style="margin-top:8px"><button id="callrun">Run</button><button id="callpass">Passe</button><button id="angle" class="on">Vue vidéo</button><button id="rear" aria-pressed="false">Vue arrière</button><button id="flat">Plan</button><button id="vision" aria-pressed="false">Vision QB</button></div>
 <div class="bar" style="margin:8px 0"><label>Appuis <select id="feet"><option value="auto">Auto</option><option value="0">Sur place</option><option value="-1">À gauche</option><option value="1">À droite</option></select></label><label>Blitz <select id="rush"><option value="5.7">Standard</option><option value="7.4">Rapide</option><option value="4.6">Tardif</option></select></label></div><div id="eyes" hidden><div class="bar"><button id="autoeye">Auto</button><input id="turn" type="range" min="-180" max="180" value="0" aria-label="Tourner le regard de Hiba" style="flex:1;min-width:80px"><strong id="degrees"></strong></div><small>Glisse sur le terrain pour tourner la tête. Sur une passe, touche un nom pour changer de cible.</small></div>
 <div class="bar" style="margin:10px 0"><label id="jpLine" style="display:none">Center → WR #18 <select id="jpPair"><option>REO → Oumnia</option><option>Oumnia → REO</option><option>Ghita → Oumnia</option><option>Ghita → REO</option><option>Oumnia → Nada</option><option>Ghita → Nada</option><option>REO → Nada</option></select></label><label>Center <select id="pivot"><option>Ghita</option><option selected>Oumnia</option></select></label><label>WR <select id="wr"><option value="REO">Riham (REO)</option><option>Nada</option></select></label><label>RB <select id="runner"><option>Maissae</option><option>Kyra</option></select></label></div><div id="passTools" hidden><b>Passer à</b><div id="targets" role="group" aria-label="Cible de Hiba"></div><div id="decision"></div></div><div id=info style="font-size:14px;margin-top:6px"></div><canvas id="film" width="1400" height="915" aria-label="Vue latérale animée" style="border-radius:12px;width:100%;margin:8px 0"></canvas><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><div id="fieldHome"><svg viewBox="0 0 550 465" id=field></svg></div>
 <div id="study" hidden><div class="bar"><button id="freezeRead">Pause QB</button><button id="focusPath" aria-pressed="true">Tous les tracés</button><button id="dual" aria-pressed="false">+ Plan</button></div></div><div class=bar><button id=go class=on>▶ Lire</button><button id="pause" type="button">Ⅱ Pause</button><button id=reset>↺ Départ</button><select id=speed aria-label=Vitesse><option value=".5">× 0,5</option><option value="1">× 1</option><option value=".25">× 0,25</option></select><strong id=time></strong></div>
@@ -434,18 +434,20 @@ function relayModel(){
  $('compare').textContent='Course de Hiba imposée par le deuxième pitch. '+(fail||'Les échanges sont simulés sans perte de balle.')
 }
 function phase17(u){return u<.36?'Snap → 12':u<.68?'12 · '+names[3]:u<1.12?'Pitch → 7':u<1.61?'7 · '+names[2]:u<1.94?'Pitch → 13':u<2.66?'13 · Hiba':u<sim.land?'Passe → '+names[who]:'Catch · '+names[who]}
-let film=true
+let rear=false,film=true
 function filmDraw(bx,by){
+ const height=rear?1400:915
+ if($('film').height!==height)$('film').height=height
  const c=$('film').getContext('2d'),mint='#58ffdb',def=defense()
  c.setTransform(1.4,0,0,1.4,0,0)
- function pt(x,y){let v=(12.5-d*x)/25;return [500+(4-y)*37*(.88+.15*v),72+490*v]}
+ function pt(x,y){if(rear){let z=(15-y)/23;return [500+d*x*(28+11*z),104+825*z*(.78+.22*z)]}let v=(12.5-d*x)/25;return [500+(4-y)*37*(.88+.15*v),72+490*v]}
  function line(ps,col,w=2,dash=[]){c.beginPath();ps.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])}
  function box(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
  function oval(x,y,w,h,col){c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fillStyle=col;c.fill()}
  function txt(x,y,v,col,size){c.fillStyle=col;c.font='bold '+size+'px Arial,sans-serif';c.textAlign='center';c.fillText(v,x,y)}
  c.lineJoin='round';c.lineCap='round'
- box(0,0,1000,654,'#071c24')
- let g=c.createLinearGradient(0,70,0,570);g.addColorStop(0,'#0d594d');g.addColorStop(.6,'#126858');g.addColorStop(1,'#094b44')
+ box(0,0,1000,rear?1000:654,'#071c24')
+ let g=c.createLinearGradient(0,70,0,rear?935:570);g.addColorStop(0,'#0d594d');g.addColorStop(.6,'#126858');g.addColorStop(1,'#094b44')
  c.beginPath();[pt(12.5,15),pt(-12.5,15),pt(-12.5,-8),pt(12.5,-8)].forEach(p=>c.lineTo(...p));c.closePath();c.fillStyle=g;c.fill();c.strokeStyle='#daeae1';c.lineWidth=3;c.stroke()
  for(let n=-7;n<=15;n++){
  if(n%5===0)line([pt(-12.5,n),pt(12.5,n)],n===0?'#f1fffdcc':goal&&n===5?'#ffe860':'#ffffff45',n===0?3:2,n===0?[10,8]:[])
@@ -453,7 +455,7 @@ function filmDraw(bx,by){
  if(n%5===0&&n<15)for(let a of [-8,8]){let [x,y]=pt(a,n);txt(x,y,n===0?'LOS':goal&&n===5?'BUT':String(n),'#ffffff52',26)}
  }
  for(let a of [-12.5,12.5]){let [x,y]=pt(a,goal?5:15);box(x-4,y-11,8,15,'#ff8439')}
- c.save();c.translate(70,315);c.rotate(-Math.PI/2);txt(0,0,'END ZONE',goal?'white':'#ffffff50',27);c.restore()
+ c.save();c.translate(rear?500:70,rear?136:315);c.rotate(rear?0:-Math.PI/2);txt(0,0,'END ZONE',goal?'white':'#ffffff50',27);c.restore()
  const at=k=>pt(...playerPos(k,t)),tags=[],units=[]
  if(showRoutes)paths.forEach((path,k)=>{
  if(path.length<2)return
@@ -469,7 +471,28 @@ function filmDraw(bx,by){
  let key=!enemy&&k===who,hot=enemy&&(i===25&&scheme==="32"?k===2:i===24&&l==="M"?k===1:i===23?k===reader:l==='B'&&sim.rush),jersey=enemy?'#ed3053':'#f7fbff',dark=enemy?'#182439':'#eef4fa',skin=['#ba7754','#df9e72','#a06143','#d29164','#cf9368'][k]
  let pace=enemy?active&&t>0?1:0:lim(gap(playerPos(k,t+.06),playerPos(k,t-.06))*2,0,1)
  let swing=Math.sin(t*16+k)*pace*9,dir=enemy?1:-1
- c.save();c.translate(x,y);c.scale(dir*(.87+y/2600),.87+y/2600)
+ c.save();c.translate(x,y);if(rear){
+ let f=.70+y/2150;c.scale(f,f)
+ oval(0,1,22,6,'#001d2788')
+ if(key||hot){c.strokeStyle=key?mint:'#ff4669';c.lineWidth=4;c.beginPath();c.ellipse(0,0,25,9,0,0,2*Math.PI);c.stroke()}
+ for(let j of [-1,1]){
+ let up=Math.max(0,j*swing)
+ line([[j*6,-26],[j*8,-15+up*.55],[j*9,-3-up]],enemy?dark:'#152d46',9)
+ line([[j*9,-3-up],[j*10,-1-up]],'white',6)
+ line([[j*14,-45],[j*19,-34-j*swing*.35],[j*17,-26-j*swing*.75]],skin,6)
+ line([[j*10,-45],[j*16,-42]],jersey,10)
+ line([[j*10,-26],[j*14,-15+j*swing*.36]],enemy?'#ffcd3c':'#48fdda',4)
+ }
+ box(-12,-48,24,23,jersey);box(-12,-28,24,4,'#10213b')
+ oval(0,-56,10,11,'#151e30')
+ if(enemy){oval(0,-54,8,8,skin);box(-9,-62,18,4,'#dc2141')}
+ else{
+ txt(0,-30,i===25?['5','C','8','X','Z'][k]:i===24?['Q','C','18','X','85'][k]:i===23?relayIds[k]:['Q','C','Y','X','Z'][k],'#103354',15)
+ if(names[k]==='REO')oval(0,-51,10,8,'#152134')
+ else oval(-4,-50,5,6,'#202031')
+ }
+ }else{
+ c.scale(dir*(.87+y/2600),.87+y/2600)
  oval(-11,1,29,7,'#001d2799')
  if(key||hot){c.strokeStyle=key?mint:'#ff4669';c.lineWidth=4;c.beginPath();c.ellipse(0,0,26,10,0,0,2*Math.PI);c.stroke()}
  for(let j of [-1,1]){
@@ -485,17 +508,30 @@ function filmDraw(bx,by){
  line([[j*7,-21],[j*11,-13]],enemy?'#f5e335':'#17c7be',3)
  }
  oval(5,-47,8,9,skin);oval(3,-51,9,7,'#171d29');oval(-5,-48,6,4,'#171d29')
+ }
  c.restore()
- if(!enemy||hot)tags.push({x,y:y-68,key,hot,label:enemy?(i===25&&scheme==='32'?'3':i===24&&l==='M'?'22':i===23&&l!=='B'?'15':'BLITZ'):i===25&&(k===2||k===0)?(k===2?'8 ':'5 ')+names[k]:i===24&&[2,4].includes(k)?(k===2?'18 ':'85 ')+names[k]:i===23&&[0,2,3].includes(k)?relayIds[k]+' '+names[k]:names[k],k})
+ if(!enemy||hot)tags.push({x,y:rear?y-36:y-68,key,hot,label:enemy?(i===25&&scheme==='32'?'3':i===24&&l==='M'?'22':i===23&&l!=='B'?'15':'BLITZ'):i===25&&(k===2||k===0)?(k===2?'8 ':'5 ')+names[k]:i===24&&[2,4].includes(k)?(k===2?'18 ':'85 ')+names[k]:i===23&&[0,2,3].includes(k)?relayIds[k]+' '+names[k]:names[k],k})
  }
  const used=[]
  if(showRoutes)for(let o of tags.sort((a,b)=>Number(b.key)-Number(a.key))){
  let w=Math.max(58,o.label.length*15+18),x=lim(o.x,w/2+5,995-w/2),y=o.y
- for(let step=0;step<8;step++){
+ if(rear){
+ w=Math.max(65,o.label.length*17+21)
+ let best=Infinity
+ for(let dy of [-57,70,0,-103,115,-150,165])for(let dx of [0,-1,1,-1.8,1.8,-2.6,2.6]){
+ let a=lim(o.x+dx*(w/2+48),w/2+6,994-w/2),b=o.y+dy
+ if(b<70||b>928)continue
+ let score=Math.hypot(a-o.x,b-o.y)+(dy>0?6:0)
+ for(let [u,v,r] of used)if(Math.abs(a-u)<(w+r)/2+6&&Math.abs(b-v)<44)score+=5000
+ for(let {p:[u,v]} of units)if(Math.abs(a-u)<w/2+26&&Math.abs(b-v+31)<58)score+=2000
+ if(score<best){best=score;x=a;y=b}
+ }
+ }else for(let step=0;step<8;step++){
  if(y>=59&&!used.some(([u,v,r])=>Math.abs(x-u)<(w+r)/2+4&&Math.abs(y-v)<36))break
  y-=37;if(y<59){y=Math.max(61,o.y);x=lim(x+(x>500?-1:1)*(w+7),w/2+6,994-w/2)}
  }
  used.push([x,y,w]);let col=o.key?mint:o.hot?'#ec214b':'#fff'
+ if(rear){line([[x,y],[o.x,o.y]],col,2);box(x-w/2,y-19,w,38,col);txt(x,y+10,o.label,o.hot?'white':'#071c24',28);continue}
  line([[x,y+12],[o.x,o.y+15]],col,2)
  box(x-w/2,y-16,w,32,col);txt(x,y+8,o.label,o.hot?'white':'#071c24',24)
  }
@@ -503,9 +539,9 @@ function filmDraw(bx,by){
  for(let [a,b] of (i===23?[[0,.36],[.68,1.12],[1.61,1.94],[release,catchT]]:pass?[[sim.at,sim.land]]:[]))if(t>a&&t<b)y-=Math.sin(Math.PI*(t-a)/(b-a))*36
  oval(x+11,y,17,17,'#ffd44755');oval(x+11,y,13,13,'#ffde4f');oval(x+11,y,11,7,'#6b301d');line([[x+6,y],[x+16,y]],'white',2)
  box(0,0,1000,41,'#071c24')
- txt(136,29,'←   ATTAQUE',mint,23);txt(521,29,plays[i][0]+'   /   '+plays[i][1],'white',25);txt(913,29,t.toFixed(2)+' s','white',23)
+ txt(136,29,rear?'↑   ATTAQUE':'←   ATTAQUE',mint,23);txt(521,29,plays[i][0]+'   /   '+plays[i][1],'white',25);txt(913,29,t.toFixed(2)+' s','white',23)
  let step=i===25&&who===2?(t<.35?'Bunch · snap':t<1.8?'Roll-out · lis le bord':t<sim.at?'Appuis · épaules vers la 8':t<sim.land?'Wheel · ballon en vol':'8 · '+names[2]):i===24&&who===2?(t<0?(schemes[scheme].type==='man'?'Motion 18 · observe la 22':'Motion 18 · observe la zone'):t<.35?'Snap → Hiba':t<sim.at?'18 sous la 85':t<sim.land?'Passe vers le pylône':'18 · '+names[2]):i===23?phase17(t):t<0?'Motion':t<.35?'Snap':t<sim.at?'Hiba':(pass?'Passe · ':'Run · ')+names[who]
- txt(500,614,sim.fail&&t>=end?sim.fail:step,mint,30)
+ txt(500,rear?975:614,sim.fail&&t>=end?sim.fail:step,mint,30)
 }
 
 let solo=true,dual=false,dragX=null,dragYaw=0,dragY=0,moved=false,hitZones=[]
@@ -524,7 +560,9 @@ $('camera').onpointerup=e=>{
  dragX=null
 }
 function changeView(){
- $('angle').classList.toggle('on',film&&!qb);$('flat').classList.toggle('on',!film&&!qb)
+ for(let [id,on] of [['angle',film&&!qb&&!rear],['rear',film&&!qb&&rear]]){$(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',String(on))}
+ $('film').setAttribute('aria-label',rear?'Vue animée derrière Hiba':'Vue latérale animée')
+ $('flat').classList.toggle('on',!film&&!qb)
  $('study').hidden=!qb;$(dual&&qb?'planHome':'fieldHome').append($('field'));
  $('vision').setAttribute('aria-pressed',String(qb))
  $('vision').textContent='Vision QB'
@@ -533,7 +571,8 @@ function changeView(){
  $('field').setAttribute('viewBox','0 0 550 465')
  draw()
 }
-$('angle').onclick=()=>{film=true;qb=false;changeView()}
+$('rear').onclick=()=>{rear=true;film=true;qb=false;changeView()}
+$('angle').onclick=()=>{rear=false;film=true;qb=false;changeView()}
 $('flat').onclick=()=>{film=false;qb=false;changeView()}
 $('feature').onclick=()=>{film=true;qb=false;china();changeView();$('film').scrollIntoView({block:'center'})}
 $('vision').onclick=()=>{qb=!qb;gaze=null;changeView()}
