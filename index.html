@@ -4,7 +4,7 @@
 
 :root{color-scheme:light;--ink:#112d38;--accent:#006857;--line:#d4e0dc}body{background:#edf2ef}h1{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:6px 0}.sub{color:#52716e;margin:6px 0 0;font-size:14px}header{padding:8px 2px 14px}#match{border:1px solid #cbdcd4;border-top:4px solid #006857;box-shadow:0 4px 18px #15382e0d}h2{line-height:1.2}.matchhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.matchhead h2{margin:4px 0 12px}.tag{display:inline-block;font-size:13px;font-weight:750;background:#e0f2e9;color:#075a4d;padding:6px 10px;border-radius:20px}.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.settings label{font-size:13px;font-weight:700;color:#3a635c;display:flex;flex-direction:column;gap:5px}.settings select,.settings input{width:100%;min-width:0;font-size:15px;color:var(--ink);background:#fff;border:1px solid #c8d6d3;padding:10px;border-radius:9px}.scout{background:#edf5f0;border-radius:9px;padding:10px 12px;margin:12px 0;font-size:14px}.recgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.recitem{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:12px;border:1px solid #c9dcd3;background:#f8fcfa;min-width:0}.recitem:first-child{border-color:#008471;background:#e4f6eb}.recitem:hover,.recitem:focus-visible{background:#103642;color:#fff}.recitem:hover small,.recitem:focus-visible small{color:#a9ead0}.recitem span{font-size:14px;line-height:1.35}.recitem strong{font-size:17px}.muted{color:#55716d;font-size:13px;margin:9px 0 0}.currentfit{padding:9px 10px;background:#edf5f0;border-left:3px solid #008471;margin-bottom:12px;font-size:13px}.quickbar{margin-top:8px}.quickbar button{font-size:13px}.tablewrap{overflow-x:auto}#logrows td{overflow-wrap:anywhere}#logstatus{font-size:13px;color:#006857}footer{text-align:center;font-size:12px;color:#55716d;padding:18px 8px}nav{margin-top:12px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2b9387;outline-offset:2px}body.fieldfocus{max-width:1100px}body.fieldfocus>header,body.fieldfocus>section,body.fieldfocus>nav,body.fieldfocus>footer,body.fieldfocus #notes{display:none}body.fieldfocus main{display:block;margin:0}body.fieldfocus article{position:static}body.fieldfocus #field{max-height:70vh;margin:auto;width:auto;max-width:100%}button,select{min-height:40px}#field{touch-action:pan-y}#pick{max-width:100%;min-width:0}#menu button{white-space:nowrap}#time{font-variant-numeric:tabular-nums}.bar label select{min-height:36px}
 @media(max-width:780px){body{padding:10px}#match{margin-top:0}.settings{grid-template-columns:1fr 1fr}.settings label:first-child{grid-column:1/-1}#menu{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:3px 0 8px;scrollbar-width:thin}#menu button{flex:0 0 auto}.recitem{padding:10px}.recitem strong{font-size:15px}.recitem span{font-size:13px}main{margin-top:4px}main section{margin-top:12px}#field{margin:8px 0}article .bar button,article .bar select{font-size:14px;padding:7px 9px}#pick{flex:1}#notes{font-size:15px}body.fieldfocus{padding:4px}body.fieldfocus #field{max-height:72vh}#training .settings label{grid-column:1/-1}}@media(max-width:370px){.recgrid{grid-template-columns:1fr}.settings{grid-template-columns:1fr}.settings label{grid-column:1/-1}}@media print{#training,#match .settings,#match .recgrid,.quickbar{display:none}}
-#menu{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}#menu button{min-width:0;padding:10px 0}#menu button:nth-child(-n+6):not(.on){background:#def4eb;color:#065449}#menu button:nth-child(n+7):not(.on){background:#e9e9ff;color:#403578}#menu .on{color:white;background:#103641}#notes p{margin:12px 0}#notes aside{line-height:1.5}#notes h2{margin:10px 0}#pick{max-width:100%}@media(max-width:780px){#menu{grid-template-columns:repeat(6,1fr)}#menu button{min-height:42px}}@media(max-width:780px){#menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}#menu button{padding:6px 0;min-width:0;min-height:40px;font-size:14px}}#targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0}#targets button,#go,#pause{min-height:44px;touch-action:manipulation}#targets button{padding:5px;font-size:14px}#go{width:112px}#pause{width:90px}#pause:disabled{opacity:.55}#go,#pause{padding:5px}#decision{min-height:2.9em;font-size:14px;color:#006857;margin:6px 0}#menu button:nth-child(7){grid-column-start:1}@media(max-width:780px){#targets{grid-template-columns:1fr 1fr}#menu button:nth-child(7){grid-column-start:auto}#menu{grid-template-columns:repeat(6,minmax(0,1fr))}}</style></head><body>
+#menu{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}#menu button{min-width:0;padding:10px 0}#menu button:nth-child(-n+6):not(.on){background:#def4eb;color:#065449}#menu button:nth-child(n+7):not(.on){background:#e9e9ff;color:#403578}#menu .on{color:white;background:#103641}#notes p{margin:12px 0}#notes aside{line-height:1.5}#notes h2{margin:10px 0}#pick{max-width:100%}@media(max-width:780px){#menu{grid-template-columns:repeat(6,1fr)}#menu button{min-height:42px}}@media(max-width:780px){#menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}#menu button{padding:6px 0;min-width:0;min-height:40px;font-size:14px}}#targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0}#targets button,#go,#pause{min-height:44px;touch-action:manipulation}#targets button{padding:5px;font-size:14px}#go{width:112px}#pause{width:90px}#pause:disabled{opacity:.55}#go,#pause{padding:5px}#decision{min-height:2.9em;font-size:14px;color:#006857;margin:6px 0}#menu button:nth-child(7){grid-column-start:1}@media(max-width:780px){#targets{grid-template-columns:1fr 1fr}#menu button:nth-child(7){grid-column-start:auto}#menu{grid-template-columns:repeat(6,minmax(0,1fr))}}#study button{min-height:42px;font-size:14px;padding:7px 10px}#study .bar{margin:2px 0 8px}#camera{touch-action:pan-y;cursor:grab}#study .bar{gap:5px}#study button[aria-pressed=true]:last-child{background:#103641;color:white}</style></head><body>
 <header><div><small>UIR BULLDOGS &nbsp; • &nbsp; 5V5</small><h1>Playbook offensif</h1><p class="sub">16 plays · 6 runs · 10 passes</p></div><button id="share">Partager le playbook</button></header>
 <section id="match" aria-label="Assistant tactique">
 <div class="matchhead"><div><small>SÉLECTION DES PLAYS</small><h2>Quelle défense est en face ?</h2></div><span class="tag" id="defbadge">2–2 + blitz</span></div>
@@ -13,11 +13,11 @@
 </section><nav id="menu" aria-label="Tous les plays"></nav><main><article><div class=bar><select id=pick aria-label="Choisir le jeu"></select><button id=flip>Miroir ⇄</button><button id=focus aria-pressed="false">⛶ Terrain</button></div>
 <div class=bar style="margin-top:10px"><button id=def aria-pressed=false>Activer la défense</button></div>
 <div class="bar" style="margin-top:8px"><button id="callrun">Run</button><button id="callpass">Passe</button><button id="vision" aria-pressed="false">Vision QB</button><span style="font-size:13px">Point de vue de Hiba</span></div>
-<div class="bar" style="margin:8px 0"><label>Appuis <select id="feet"><option value="auto">Auto</option><option value="0">Sur place</option><option value="-1">À gauche</option><option value="1">À droite</option></select></label><label>Blitz <select id="rush"><option value="5.7">Standard</option><option value="7.4">Rapide</option><option value="4.6">Tardif</option></select></label></div><div id="eyes" hidden><div class="bar"><button id="autoeye">Auto</button><input id="turn" type="range" min="-180" max="180" value="0" aria-label="Tourner le regard de Hiba" style="flex:1;min-width:80px"><strong id="degrees"></strong></div><small>Auto · Panorama élargi pour voir les quatre partenaires. Glisse pour viser manuellement.</small></div>
-<div class="bar" style="margin:10px 0"><label>Center <select id="pivot"><option>Ghita</option><option selected>Oumnia</option></select></label><label>WR <select id="wr"><option value="REO">Riham (REO)</option><option>Nada</option></select></label><label>RB <select id="runner"><option>Maissae</option><option>Kyra</option></select></label></div><div id="passTools" hidden><b>Passer à</b><div id="targets" role="group" aria-label="Cible de Hiba"></div><div id="decision"></div></div><div id=info style="font-size:14px;margin-top:6px"></div><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><svg viewBox="0 0 550 465" id=field></svg>
-<div class=bar><button id=go class=on>▶ Lire</button><button id="pause" type="button">Ⅱ Pause</button><button id=reset>↺ Départ</button><select id=speed aria-label=Vitesse><option value=".5">× 0,5</option><option value="1">× 1</option><option value=".25">× 0,25</option></select><strong id=time></strong></div>
+<div class="bar" style="margin:8px 0"><label>Appuis <select id="feet"><option value="auto">Auto</option><option value="0">Sur place</option><option value="-1">À gauche</option><option value="1">À droite</option></select></label><label>Blitz <select id="rush"><option value="5.7">Standard</option><option value="7.4">Rapide</option><option value="4.6">Tardif</option></select></label></div><div id="eyes" hidden><div class="bar"><button id="autoeye">Auto</button><input id="turn" type="range" min="-180" max="180" value="0" aria-label="Tourner le regard de Hiba" style="flex:1;min-width:80px"><strong id="degrees"></strong></div><small>Glisse sur le terrain pour tourner la tête. Sur une passe, touche un nom pour changer de cible.</small></div>
+<div class="bar" style="margin:10px 0"><label>Center <select id="pivot"><option>Ghita</option><option selected>Oumnia</option></select></label><label>WR <select id="wr"><option value="REO">Riham (REO)</option><option>Nada</option></select></label><label>RB <select id="runner"><option>Maissae</option><option>Kyra</option></select></label></div><div id="passTools" hidden><b>Passer à</b><div id="targets" role="group" aria-label="Cible de Hiba"></div><div id="decision"></div></div><div id=info style="font-size:14px;margin-top:6px"></div><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><div id="fieldHome"><svg viewBox="0 0 550 465" id=field></svg></div>
+<div id="study" hidden><div class="bar"><button id="freezeRead">Pause QB</button><button id="focusPath" aria-pressed="true">Tous les tracés</button><button id="dual" aria-pressed="false">+ Plan</button></div></div><div class=bar><button id=go class=on>▶ Lire</button><button id="pause" type="button">Ⅱ Pause</button><button id=reset>↺ Départ</button><select id=speed aria-label=Vitesse><option value=".5">× 0,5</option><option value="1">× 1</option><option value=".25">× 0,25</option></select><strong id=time></strong></div>
 <input id=seek type=range min=0 max=3.4 step=.01 value=0 aria-label=Temps>
-<div id="sense" hidden style="font-size:14px;padding:6px 0"></div><aside id="compare" style="font-size:14px"></aside><details style="margin:8px 0"><summary style="font-size:14px">Comment lire la simulation ?</summary><p>Auto compare trois déplacements sur la passe choisie. Hiba sécurise le snap et replace ses appuis avant de lancer. Un sack est simulé si la blitzeuse arrive à moins de 0,82 yd avant le lâcher. Après le lâcher, une passe basse à portée de bras peut être déviée sans contact avec Hiba. Les seuils sont illustratifs. La couverture et la précision du lancer restent à juger.</p><p>La vue panoramique élargit les côtés et espace les partenaires proches. Les distances exactes se lisent sur la vue du dessus. Les numéros de maillot sont illustratifs.</p></details><div id=key></div><div class="bar quickbar"><button id="stepback">− 0,25 s</button><button id="stepnext">+ 0,25 s</button><button id="routes" aria-pressed="true">Masquer repères</button></div></article><section id=notes></section></main>
+<div id="planHome"></div><div id="sense" hidden style="font-size:14px;padding:6px 0"></div><aside id="compare" style="font-size:14px"></aside><details style="margin:8px 0"><summary style="font-size:14px">Comment lire la simulation ?</summary><p>Auto compare trois déplacements sur la passe choisie. Hiba sécurise le snap et replace ses appuis avant de lancer. Un sack est simulé si la blitzeuse arrive à moins de 0,82 yd avant le lâcher. Après le lâcher, une passe basse à portée de bras peut être déviée sans contact avec Hiba. Les seuils sont illustratifs. La couverture et la précision du lancer restent à juger.</p><p>La vue panoramique élargit les côtés et espace les partenaires proches. Les distances exactes se lisent sur la vue du dessus. Les numéros de maillot sont illustratifs.</p></details><div id=key></div><div class="bar quickbar"><button id="stepback">− 0,25 s</button><button id="stepnext">+ 0,25 s</button><button id="routes" aria-pressed="true">Masquer repères</button></div></article><section id=notes></section></main>
 <footer>UIR BULLDOGS · 5V5 · Simulations indicatives</footer>
 <script>
 const $=id=>document.getElementById(id)
@@ -293,12 +293,28 @@ function refreshAdvice(){
  $('rec').replaceChildren();recommendations().forEach(([j,why],k)=>{let b=document.createElement('button');b.className='recitem';let small=document.createElement('small');small.textContent=k?'ALTERNATIVE':'PREMIER CHOIX';let title=document.createElement('strong');title.textContent=plays[j][0]+' · '+plays[j][1];let text=document.createElement('span');text.textContent=why;b.append(small,title,text);b.onclick=()=>{choose(j);if(situation==='long'&&(j===15||j===17)){aimRole=j===15?2:4;choose(j,true)}$(qb?'camera':'field').scrollIntoView({block:'center',behavior:'smooth'});};$('rec').append(b);});updateCurrent();
 }
 let qb=false, gaze=null
+let solo=true,dual=false,dragX=null,dragYaw=0,dragY=0,moved=false,hitZones=[]
+$('freezeRead').onclick=()=>{freeze();t=Math.max(0,Math.min(sim.at-.2,end-.05));draw()}
+$('focusPath').onclick=()=>{solo=!solo;$('focusPath').textContent=solo?'Tous les tracés':'Cible seule';$('focusPath').setAttribute('aria-pressed',String(solo));showRoutes=true;$('routes').textContent='Masquer repères';$('routes').setAttribute('aria-pressed','true');draw()}
+$('dual').onclick=()=>{dual=!dual;$(dual?'planHome':'fieldHome').append($('field'));$('dual').textContent=dual?'− Plan':'+ Plan';$('dual').setAttribute('aria-pressed',String(dual));draw()}
+$('camera').onpointerdown=e=>{dragX=e.clientX;dragY=e.clientY;moved=false;dragYaw=gaze??0;cv.setPointerCapture(e.pointerId)}
+$('camera').onpointermove=e=>{if(dragX===null||Math.abs(e.clientX-dragX)<4)return;moved=true;gaze=lim(dragYaw+(dragX-e.clientX)*155/cv.clientWidth,-180,180);draw()}
+$('camera').onpointercancel=()=>dragX=null
+$('camera').onpointerup=e=>{
+ if(pass&&!moved&&dragX!==null&&Math.hypot(e.clientX-dragX,e.clientY-dragY)<8){
+ let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*1080/b.width,y=(e.clientY-b.top)*650/b.height
+ let pick=hitZones.find(o=>x>=o[0]&&x<=o[2]&&y>=o[1]&&y<=o[3])
+ if(pick)retarget(pick[4])
+ }
+ dragX=null
+}
 function changeView(){
+ $('study').hidden=!qb;$(dual&&qb?'planHome':'fieldHome').append($('field'));
  $('vision').setAttribute('aria-pressed',String(qb))
  $('vision').textContent=qb?'Vue du dessus':'Vision QB'
  $('vision').classList.toggle('on',qb)
  $('eyes').hidden=!qb;$('sense').hidden=!qb;$('key').hidden=qb
- $('field').setAttribute('viewBox',qb?'0 0 720 455':'0 0 550 465')
+ $('field').setAttribute('viewBox','0 0 550 465')
  draw()
 }
 $('vision').onclick=()=>{qb=!qb;gaze=null;changeView()}
@@ -370,7 +386,7 @@ function playerPos(k,u){
 }
 const cv=$('camera'),ctx=cv.getContext('2d'),pi=Math.PI
 function fromHiba(bx,by){
- const c=ctx,W=1080,H=650,[qx,qy]=pos(paths[0],t),yaw=gaze??0
+ hitZones=[];const c=ctx,W=1080,H=650,[qx,qy]=pos(paths[0],t),yaw=gaze??0
  c.setTransform(1.5,0,0,1.5,0,0)
  const sin=Math.sin,cos=Math.cos,deg=pi/180
  const wrap=a=>((a+540)%360)-180
@@ -378,61 +394,76 @@ function fromHiba(bx,by){
  $('turn').value=Math.round(yaw);$('degrees').textContent=Math.abs(Math.round(yaw))+'° '+(yaw<0?'G':yaw>0?'D':'')
  $('autoeye').classList.toggle('on',gaze===null)
  let running=gap(pos(paths[0],t-.05),pos(paths[0],t+.05))>.08
- let horizon=204+(running?sin(t*18)*4:0)
+ let horizon=155
  function point(x,y,z=0){
  let a=wrap(bearing(x,y)-yaw),r=Math.max(.15,Math.hypot(x-qx,y-qy))
- let horizontal=gaze===null?Math.atan((x-qx)*d/(Math.max(.1,y-qy)+.58))*305:a*5.85
- let depth=r+(gaze===null?Math.max(0,qy-y)*-.45:0)
- let scale=640/(Math.max(.05,depth)+2.12)
- return [540+horizontal,horizon+(1.72-z)*scale,scale,r,a]
+ let horizontal=gaze===null?Math.atan2((x-qx)*d,Math.max(0,y-qy)+2.65)*389:a*6.1
+ let depth=gaze===null?Math.max(0,y-qy)+Math.abs(x-qx)*.13:Math.max(0,r*Math.cos(a*deg))
+ let scale=1010/(depth+5.35)
+ return [540+horizontal,horizon+24+(1.85-z)*scale,scale,r,a]
  }
  function grad(x,y,X,Y,...colors){let g=c.createLinearGradient(x,y,X,Y);colors.forEach((v,k)=>g.addColorStop(k/(colors.length-1),v));return g}
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
  function oval(x,y,w,h,f,r=0){c.fillStyle=f;c.beginPath();c.ellipse(x,y,w,h,r,0,2*pi);c.fill()}
  function poly(ps,f){c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=f;c.fill()}
  function line(a,b,f,w){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineWidth=w;c.strokeStyle=f;c.stroke()}
- function txt(x,y,v,f,size){c.fillStyle=f;c.font='bold '+size+'px system-ui';c.textAlign='center';c.fillText(v,x,y)}
+ function txt(x,y,v,f,size){c.fillStyle=f;c.font='bold '+size+'px sans-serif';c.textAlign='center';c.fillText(v,x,y)}
  c.lineCap='round';c.lineJoin='round'
- rect(0,0,W,H,grad(0,0,0,horizon,'#408ace','#addcfc','#fff3d8'))
- oval(871,65,39,39,'#fffbdfcc')
- for(let j=0;j<19;j++){let x=(j*167-yaw*2+1440)%1440-160;oval(x,42+j%5*13,74,6+j%4,'#ffffff49')}
- for(let k=0;k<38;k++){
- let x=(k*43+2100-yaw*2.4)%1634-260
- rect(x,horizon-45,55,45,'#546d78')
- oval(x,horizon-43,26,17+k%4*5,'#365d59')
- oval(x-10,horizon-50,14,13+k%4*5,'#487765')
- }
- for(let n of [122,929]){
- line([n,horizon],[n,63],'#526472',5)
- rect(n-29,52,58,19,'#40505b')
- for(let a=0;a<7;a++)for(let b=0;b<2;b++)rect(n-26+a*8,55+b*8,6,5,'#fff9de')
- }
- for(let n=0;n<6;n++)rect(0,horizon-39+n*6,W,6,n%2?'#a4b5bc':'#6d8794')
- rect(0,horizon-19,W,23,'#102e42')
- for(let n=0;n<5;n++)txt(110+n*215,horizon-4,'UIR   •   BULLDOGS','#edf3eb',13)
- rect(0,horizon+4,W,H,grad(0,horizon,0,H,'#639655','#397d4e','#1d593e'))
+ rect(0,0,W,H,grad(0,0,0,horizon,'#14374b','#6d9ca9','#dcece8'))
+ for(let j=0;j<52;j++){let x=j*23-20;rect(x,horizon-14-(j*19%17),25,32,'#456b72')}
+ rect(0,horizon-13,W,17,'#193b45')
+ rect(0,horizon+4,W,H,grad(0,horizon,0,H,'#54906b','#24654e','#103e38'))
  for(let n=0;n<56;n++){let a=horizon+5+Math.pow(n/55,2)*445;rect(0,a,W,n*.14,n%2?'#ffffff08':'#1027200a')}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  function route(a,b,col,w,dash=[]){
  c.beginPath();c.setLineDash(dash);let last=-9999
  let num=Math.max(5,Math.ceil(gap(a,b)*3))
  for(let j=0;j<=num;j++){
  let k=j/num,[x,y,,r,ang]=point(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k)
- if((gaze===null&&Math.abs(ang)>100)||r<.35){last=-9999;continue}
+ if((gaze===null&&Math.abs(ang)>132)||r<.35){last=-9999;continue}
  if(Math.abs(last-x)>230)c.moveTo(x,y);else c.lineTo(x,y)
  last=x
  }
  c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])
  }
- for(let n=-10;n<=(goal?15:40);n+=5)route([-12.5,n],[12.5,n],n===0?'#fff':goal&&n===5?'#ffdf62':'#ffffff80',n===0||goal&&n===5?5:2)
- for(let n of [-12.5,12.5]){
- route([n,-12],[n,goal?15:40],'white',5)
- if(goal)for(let y of [5,15]){let [x,z]=point(n,y);rect(x-4,z-24,8,24,'#ff762d')}
+ if(gaze===null){
+ const groundY=n=>point(qx,n)[1]
+ for(let n=40;n>=-10;n-=5){
+ if(n<qy)continue
+ let y=groundY(n),a=point(-12.5,n)[0],b=point(12.5,n)[0]
+ if(goal&&n===5)rect(0,groundY(15),W,y-groundY(15),'#103b4899')
+ line([a,y],[b,y],n===0?'#f9ffff':goal&&n===5?'#ffdf62':'#ffffff55',n===0||goal&&n===5?5:2)
+ if(n<=10&&n>=0)txt(38,y-7,n===0?'LOS':goal&&n===5?'BUT':String(n),'#ffffffcf',21)
  }
- if(showRoutes)paths.forEach((p,k)=>{if(k)for(let j=1;j<p.length;j++)route(p[j-1].slice(1),p[j].slice(1),colors[k],k===who?5:3,[10,9])})
+ for(let x of [-12.5,12.5])for(let n=40;n>qy+1;n-=1)line([point(x,n)[0],groundY(n)],[point(x,n-1)[0],groundY(n-1)],'#ffffffaa',4)
+ }else for(let n=-10;n<=40;n+=5)route([-12.5,n],[12.5,n],n===0?'#fff':goal&&n===5?'#ffdf62':'#ffffff80',3)
+ if(showRoutes)paths.forEach((p,k)=>{if(k&&(!solo||k===who))for(let j=1;j<p.length;j++)route(p[j-1].slice(1),p[j].slice(1),k===who?'#ffea88':colors[k],k===who?7:3,[12,10])})
+
+
+
+
+
  const crowd=[],edges=[],defs=defense(),att=paths.map((p,k)=>playerPos(k,t))
  function add(p,k,enemy){
  let [x,y,z,r,a]=point(p[0],p[1]),label=enemy?p[2]:names[k]
- if(gaze!==null&&Math.abs(a)>95){if(!enemy||label==='B')edges.push([a<0,label]);return}
+ if(gaze!==null&&Math.abs(a)>88){if(!enemy||label==='B')edges.push([a<0,label]);return}
  let speed,dir
  if(enemy){speed=!active?0:label==='B'?lim(t*6,0,1):lim(t*4,0,1)*.65;dir=pi+(p[0]>qx?.2:-.2)*d}
  else {
@@ -442,18 +473,38 @@ function fromHiba(bx,by){
  if(t<=0&&!(jet&&k===3))speed=0
  if(pass&&k===who&&t>sim.land-.4&&t<sim.land+.1)dir=pi
  }
- if(gaze===null&&p[1]<qy){let mix=lim((qy-p[1])*2,0,1);x=x*(1-mix)+(540+lim((p[0]-qx)*d*145,-466,466))*mix;y+=30*mix}
- let color=enemy?(label==='B'?'#fd4757':'#e34567'):colors[k]
+ if(gaze===null){if(p[1]<qy)y+=Math.min(27,(qy-p[1])*18);z=Math.min(z,enemy?156:160);x=lim(x,52,W-52)}
+ let color=enemy?(label==='B'?'#ff533b':'#cf345b'):colors[k]
  crowd.push({x,y,z,r,a,k,enemy,label,color,speed,dir,px:x})
  }
  defs.forEach((p,k)=>add(p,k,true));att.forEach((p,k)=>{if(k)add(p,k,false)})
  if(gaze===null){
- let friends=crowd.filter(o=>!o.enemy).sort((a,b)=>a.x-b.x)
- let right=0
- for(let f of friends){let radius=Math.max(43,f.z*.33);f.x=Math.max(f.x,right+radius+5);right=f.x+radius}
- right=W
- for(let f of friends.reverse()){let radius=Math.max(43,f.z*.33);f.x=Math.min(f.x,right-radius-5);right=f.x-radius}
+ for(let round=0;round<9;round++){
+ let shifts=crowd.map(()=>0)
+ for(let j=0;j<crowd.length;j++)for(let k=0;k<j;k++){
+ let a=crowd[j],b=crowd[k],dx=a.x-b.x
+ let desired=Math.max(61,(a.z+b.z)*.40)
+ let force=Math.max(0,desired-Math.abs(dx))*(dx>=0?1:-1)*.34
+ shifts[j]+=force*(a.enemy===b.enemy?1:a.enemy?1.55:.45)
+ shifts[k]-=force*(a.enemy===b.enemy?1:b.enemy?1.55:.45)
  }
+ crowd.forEach((o,j)=>{let rad=Math.max(35,o.z*.39);o.x=lim(o.x+shifts[j],rad,W-rad)})
+ }
+ }
+ let target=crowd.find(o=>!o.enemy&&o.k===who),blitz=crowd.find(o=>o.enemy&&o.label==='B')
+ if(showRoutes&&target){
+ oval(target.x,target.y,Math.max(38,target.z*.55),13,'#ffdf6066')
+ c.strokeStyle='#ffdf60';c.lineWidth=5;c.beginPath();c.ellipse(target.x,target.y,Math.max(38,target.z*.55),13,0,2*pi);c.stroke()
+ }
+ if(showRoutes&&blitz&&sim.rush&&t<sim.at){
+ c.setLineDash([13,14]);line([blitz.x,blitz.y],[540,575],'#ff7b79',6);c.setLineDash([])
+ }
+
+
+
+
+
+
  function athlete(o){
  let {x,y,z,r,k,enemy,label,color,speed,dir}=o
  let snapper=!enemy&&k===1,ready=t<=0?1:lim(1-t*3.8,0,1)
@@ -506,22 +557,45 @@ function fromHiba(bx,by){
  c.restore()
  }
  crowd.sort((a,b)=>b.r-a.r).forEach(athlete)
- let occupied=[]
- if(showRoutes)for(let o of crowd.slice().sort((a,b)=>Number(a.enemy)-Number(b.enemy)||a.r-b.r)){
- let w=o.label.length*14+24,x=lim(o.x,w/2+4,W-w/2-4),y=lim(o.y-o.z*1.91-21,121,199)
- while(occupied.some(([a,b,v])=>Math.abs(x-a)<(w+v)/2+4&&Math.abs(y-b)<35))y-=36
- if(y<17)continue
- occupied.push([x,y,w]);line([x,y+15],[o.x,o.y-o.z*(t<=0?1.43:1.79)],'#ffffffa0',1.6)
- rect(x-w/2,y-16,w,32,o.enemy?'#922942':'#102936');txt(x,y+8,o.label,o.enemy?'white':o.color,23)
+ if(showRoutes){
+ const receivers=crowd.filter(o=>!o.enemy).sort((a,b)=>a.x-b.x)
+ let right=0
+ for(let o of receivers){o.w=Math.max(119,o.label.length*21+30);o.tag=Math.max(o.x,right+o.w/2+6);right=o.tag+o.w/2}
+ right=W
+ for(let o of receivers.slice().reverse()){o.tag=Math.min(o.tag,right-o.w/2-6);right=o.tag-o.w/2}
+ for(let o of receivers){
+ let x=o.tag,y=95,w=o.w,main=o.k===who,col=main?'#ffe273':o.color
+ let head=o.y-o.z*(1.94-(jet&&o.k===3?0:lim(1-t*3.8,0,1))*(o.k===1?.66:.22))
+ hitZones.push([x-w/2,y-32,x+w/2,y+32,o.k])
+ line([x,y+26],[o.x,head],main?'#ffe273':'#ffffffaa',main?4:2)
+ oval(o.x,head,5,5,col)
+ rect(x-w/2,y-24,w,48,main?col:'#0b2636')
+ txt(x,y+11,o.label,main?'#112635':col,33)
  }
- edges.forEach(([l,n],k)=>txt(l?79:1001,285+34*k,l?'◀ '+n:n+' ▶','white',24))
+ }
+ for(let o of crowd.filter(o=>!o.enemy).sort((a,b)=>a.r-b.r)){
+ let rad=Math.max(30,o.z*.36);hitZones.push([o.x-rad,o.y-o.z*1.85,o.x+rad,o.y+6,o.k])
+ }
+ edges.forEach(([l,n],k)=>txt(l?79:1001,290+38*k,l?'◀ '+n:n+' ▶','white',26))
+
+
+
+
+
+
+
+
  let held=t>=.35&&(t<sim.at||sim.fail&&!sim.hit),pct=lim((t-sim.at)/(sim.land-sim.at||1),0,1)
  let height=pass?1.83-.53*pct+2.3*pct*(1-pct):1.05
  if(sim.hit&&t>=sim.hit[0])height=2*(1-((t-sim.hit[0])/.44)**2)
  let [xx,yy,sc,rr,ang]=point(bx,by,t<.35?.25+2.8*t:height);if(gaze===null&&!sim.hit&&!sim.fail&&(t>=(pass?sim.land:give))){let carrier=crowd.find(o=>!o.enemy&&o.k===(who));if(carrier){xx=carrier.x;yy=carrier.y-carrier.z*1.02;sc=carrier.z}}
+ if(pass&&!sim.hit&&t>=sim.at&&t<sim.land&&target&&gaze===null){
+ let w=pct*pct*(3-2*pct)
+ xx=740*(1-w)+target.x*w;yy=393*(1-pct)+(target.y-target.z*1.02)*pct-95*Math.sin(pct*pi)
+ }
  if(held||t<.35&&rr<1){
  let launch=pass?lim(1-(sim.at-t)*5,0,1):0
- xx=650+launch*158;yy=565-launch*180+(running?sin(t*18)*9:0);sc=660;ang=0
+ xx=650+launch*158;yy=580-launch*180+(running?sin(t*18)*9:0);sc=440;ang=0
  for(let j of [-1,1]){
  let wrist=[xx+j*80,yy+31]
  line([540+j*309,701],wrist,'#11243e',82)
@@ -538,12 +612,24 @@ function fromHiba(bx,by){
  c.restore()
  if(held)for(let j of [-1,1])for(let n=0;n<4;n++)line([xx+j*(93-n*4),yy+14+n*8],[xx+j*(57+n*3),yy+n*8-7],'#ca9068',10)
  }
+ if(showRoutes&&sim.rush&&blitz&&t<=sim.at){
+ let x=blitz.x,y=blitz.y+16
+ rect(x-40,y-14,80,30,'#962632');txt(x,y+9,'BLITZ','white',22)
+ }
  let pressure=sim.rush&&defs.some(([x,y,l])=>l==='B'&&Math.hypot(x-qx,y-qy)<2.7)&&held
  let note=t<0?'Motion':t<.35?'Snap':held?(pass?(i===8&&t<1?'Fake handoff':running?'Déplacement':'Lecture'):i===2&&t<.9?'Fausse remise':i===0&&t<.79?'Feinte de passe':'Handoff'):pass?(t<sim.land?'Passe':'Arrivée du ballon'):'Course'
  let event=sim.fail&&t>=(sim.hit?sim.hit[0]:sim.stop)
+ rect(0,0,W,56,'#082635')
+ txt(119,38,plays[i][0]+'   '+t.toFixed(2)+' s','#ffffff',29)
+ txt(516,38,(pass?'PASSE':'RUN')+'  ›  '+names[who],'#ffe273',31)
+ let dist=defs.find(p=>p[2]==='B')
+ let yards=dist?gap(dist,[qx,qy]):0
+ rect(787,0,293,56,sim.rush&&yards<3?'#a62745':'#143f50')
+ txt(933,38,sim.rush?'BLITZ  '+yards.toFixed(1)+' yd':active?'SANS BLITZ':'DÉFENSE FIXE','#fff',28)
  rect(0,600,W,50,event||pressure?'#972b43':'#092e39')
- txt(W/2,634,event?sim.fail:pressure?'PRESSION · Blitz proche':note+'   /   '+names[who],'white',27)
- $('sense').textContent=(pass?'Lancer prévu à '+sim.at.toFixed(2)+' s':'Remise à '+give.toFixed(2)+' s')+' · '+(gaze===null?'Panorama automatique':'Angle manuel')
+ let lead=t<sim.at?Math.max(0,sim.at-t).toFixed(2)+' s':''
+ txt(W/2,635,event?sim.fail:pressure?'PRESSION  •  '+lead:t<0?'Motion':t<sim.at?(pass?'Lancer dans ':'Remise dans ')+lead:note,'white',30)
+ $('sense').textContent='Pause QB arrête le jeu 0,20 s avant '+(pass?'le lancer.':'la remise.')+' Jaune · '+names[who]+(gaze===null?' · Vue élargie':' · Angle manuel')
 }
 $('feet').onchange=$('rush').onchange=()=>{run=false;t=jet?-.85:0;draw()}
 function draw(){model();
@@ -566,7 +652,7 @@ if(showRoutes)line(ball.map(q=>q.slice(1)),'#ffda32',3,'4 5',6)
 paths.forEach((p,k)=>{let [x,y]=playerPos(k,t);s+='<rect x="'+(X(x)-21)+'" y="'+(Y(y)-11)+'" width="42" height="22" rx="11" fill="'+colors[k]+'"/>';label(x,y,names[k],'#08262d',names[k].length>5?9:12)})
 let [x,y]=liveBall()
 s+='<ellipse cx="'+(X(x)+11)+'" cy="'+(Y(y)-11)+'" rx="8" ry="5" fill="#ffda32" stroke="#251d14" stroke-width="2"/>'
-cv.hidden=!qb;$('field').style.display=qb?'none':'block';if(qb)fromHiba(x,y);else $('field').innerHTML=s;$('field').setAttribute('role','img');$('field').setAttribute('aria-label',plays[i][0]+' '+plays[i][1]+' — '+schemes[scheme].name+' — '+t.toFixed(2)+' secondes');$('seek').value=t;$('time').textContent=t.toFixed(2)+' s';$('go').textContent=run?'▶ Lecture':t>=end?'↻ Rejouer':t>Number($('seek').min)?'▶ Reprendre':'▶ Lire';$('go').disabled=run;$('pause').disabled=!run
+cv.hidden=!qb;$('field').style.display=qb&&!dual?'none':'block';if(qb)fromHiba(x,y);if(!qb||dual) $('field').innerHTML=s;$('field').setAttribute('role','img');$('field').setAttribute('aria-label',plays[i][0]+' '+plays[i][1]+' — '+schemes[scheme].name+' — '+t.toFixed(2)+' secondes');$('seek').value=t;$('time').textContent=t.toFixed(2)+' s';$('go').textContent=run?'▶ Lecture':t>=end?'↻ Rejouer':t>Number($('seek').min)?'▶ Reprendre':'▶ Lire';$('go').disabled=run;$('pause').disabled=!run
  if(pass){let p=playerPos(who,t),near=Math.min(...defense().map(v=>gap(v,p)))
  $('decision').textContent=names[who]+' · '+(sim.fail&&t>=sim.stop?sim.fail:t<sim.at?'Lancer prévu à '+sim.at.toFixed(2)+' s':t<sim.land?'Ballon en vol':'Catch simulé')+' · '+(active?'Défenseuse la plus proche à '+near.toFixed(1)+' yd':'Défense fixe')}}
 $('go').onclick=startClock
