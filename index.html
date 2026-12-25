@@ -89,7 +89,7 @@ main{display:block;margin-top:10px}article,section{padding:11px}
 <div class=bar style="margin-top:10px"><button id=def aria-pressed=false>Activer la défense</button></div>
 <div class="bar" style="margin-top:8px"><button id="callrun">Run</button><button id="callpass">Passe</button><button id="angle" class="on">Vue vidéo</button><button id="flat">Plan</button><button id="vision" aria-pressed="false">Vision QB</button></div>
 <div class="bar" style="margin:8px 0"><label>Appuis <select id="feet"><option value="auto">Auto</option><option value="0">Sur place</option><option value="-1">À gauche</option><option value="1">À droite</option></select></label><label>Blitz <select id="rush"><option value="5.7">Standard</option><option value="7.4">Rapide</option><option value="4.6">Tardif</option></select></label></div><div id="eyes" hidden><div class="bar"><button id="autoeye">Auto</button><input id="turn" type="range" min="-180" max="180" value="0" aria-label="Tourner le regard de Hiba" style="flex:1;min-width:80px"><strong id="degrees"></strong></div><small>Glisse sur le terrain pour tourner la tête. Sur une passe, touche un nom pour changer de cible.</small></div>
-<div class="bar" style="margin:10px 0"><label>Center <select id="pivot"><option>Ghita</option><option selected>Oumnia</option></select></label><label>WR <select id="wr"><option value="REO">Riham (REO)</option><option>Nada</option></select></label><label>RB <select id="runner"><option>Maissae</option><option>Kyra</option></select></label></div><div id="passTools" hidden><b>Passer à</b><div id="targets" role="group" aria-label="Cible de Hiba"></div><div id="decision"></div></div><div id=info style="font-size:14px;margin-top:6px"></div><canvas id="film" width="1400" height="915" aria-label="Vue latérale animée" style="border-radius:12px;width:100%;margin:8px 0"></canvas><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><div id="fieldHome"><svg viewBox="0 0 550 465" id=field></svg></div>
+<div class="bar" style="margin:10px 0"><label id="jpLine" style="display:none">Center → WR #18 <select id="jpPair"><option>REO → Oumnia</option><option>Oumnia → REO</option><option>Ghita → Oumnia</option><option>Ghita → REO</option><option>Oumnia → Nada</option><option>Ghita → Nada</option><option>REO → Nada</option></select></label><label>Center <select id="pivot"><option>Ghita</option><option selected>Oumnia</option></select></label><label>WR <select id="wr"><option value="REO">Riham (REO)</option><option>Nada</option></select></label><label>RB <select id="runner"><option>Maissae</option><option>Kyra</option></select></label></div><div id="passTools" hidden><b>Passer à</b><div id="targets" role="group" aria-label="Cible de Hiba"></div><div id="decision"></div></div><div id=info style="font-size:14px;margin-top:6px"></div><canvas id="film" width="1400" height="915" aria-label="Vue latérale animée" style="border-radius:12px;width:100%;margin:8px 0"></canvas><canvas hidden id="camera" width="1620" height="975" style="width:100%;border-radius:12px;margin:8px 0" aria-label="Panorama de Hiba"></canvas><div id="fieldHome"><svg viewBox="0 0 550 465" id=field></svg></div>
 <div id="study" hidden><div class="bar"><button id="freezeRead">Pause QB</button><button id="focusPath" aria-pressed="true">Tous les tracés</button><button id="dual" aria-pressed="false">+ Plan</button></div></div><div class=bar><button id=go class=on>▶ Lire</button><button id="pause" type="button">Ⅱ Pause</button><button id=reset>↺ Départ</button><select id=speed aria-label=Vitesse><option value=".5">× 0,5</option><option value="1">× 1</option><option value=".25">× 0,25</option></select><strong id=time></strong></div>
 <input id=seek type=range min=0 max=3.4 step=.01 value=0 aria-label=Temps>
 <div id="planHome"></div><div id="sense" hidden style="font-size:14px;padding:6px 0"></div><aside id="compare" style="font-size:14px"></aside><details style="margin:8px 0"><summary style="font-size:14px">Comment lire la simulation ?</summary><p>Auto compare trois déplacements sur la passe choisie. Hiba sécurise le snap et replace ses appuis avant de lancer. Un sack est simulé si la blitzeuse arrive à moins de 0,82 yd avant le lâcher. Après le lâcher, une passe basse à portée de bras peut être déviée sans contact avec Hiba. Les seuils sont illustratifs. La couverture et la précision du lancer restent à juger.</p><p>La vue panoramique élargit les côtés et espace les partenaires proches. Les distances exactes se lisent sur la vue du dessus. Les numéros de maillot sont illustratifs.</p></details><div id=key></div><div class="bar quickbar"><button id="stepback">− 0,25 s</button><button id="stepnext">+ 0,25 s</button><button id="routes" aria-pressed="true">Masquer repères</button></div></article><section id=notes></section></main>
@@ -237,11 +237,15 @@ const passes={
 }
 let aimRole=2,raf=0
 const center=()=>$('pivot').value
-for(const id of ['pivot','wr','runner'])$(id).onchange=()=>{choose(i,true);refreshAdvice()}
+for(const id of ['pivot','wr','runner','jpPair'])$(id).onchange=()=>{choose(i,true);refreshAdvice()}
 function passPlay(j){
  const [preferred,hint,routes]=passes[j],roles=j===24?["QB","C","18","X","85"]:j===13||j===14?['QB','C','X','Z','Y']:['QB','C','Y','X','Z']
  const wr=$('wr').value,rb=$('runner').value
  names=['Hiba',center(),wr,rb,j===7?(rb==='Kyra'?'Maissae':'Kyra'):(wr==='REO'?'Nada':'REO')]
+ if(j===24){
+ const [snapper,receiver]=$('jpPair').value.split(' → ')
+ names=['Hiba',snapper,receiver,rb,['Nada','REO','Oumnia'].find(n=>n!==snapper&&n!==receiver)]
+ }
  who=aimRole
  paths=[[[0,0,-3.1]],...routes.map(r=>[[0,...r[2]],...r.slice(3)])]
  if(j===24)paths[2].splice(0,1,[-1.1,7,-1.2],[0,1,-1.2])
@@ -291,6 +295,9 @@ function side(s){return d==1?s:s.replace(/droit(e)?|gauche/g,(m,e,offset,str)=>m
 const colors=['#ffe183','#76e2ee','#c6adff','#7cf49a','#ffab72']
 let paths,names,jet,pass,who,release,catchT,goal
 function choose(j,keep=false){freeze();gaze=null;
+ $('jpLine').style.display=j===24?'inline-block':'none'
+ for(const id of ['pivot','wr'])$(id).parentElement.style.display=j===24?'none':''
+ 
 
 let previousPlay=i;i=j;run=false;jet=j==4||j==5||j===24;pass=j>=7;goal=j===24||j>=9&&j<15;who=pass?(j==11?4:2):[2,3,5].includes(j)?4:3
 release=[1.05,1.32,1.42,1.52,1.45][j-7];catchT=release+.48
@@ -873,6 +880,6 @@ $('reaction').onchange=e=>{reaction=e.target.value;choose(i,true);refreshAdvice(
 $('stepback').onclick=()=>{run=false;t=Math.max(+ $('seek').min,t-.25);draw()};$('stepnext').onclick=()=>{run=false;t=Math.min(end,t+.25);draw()};
 $('routes').onclick=()=>{showRoutes=!showRoutes;$('routes').textContent=showRoutes?'Masquer repères':'Afficher repères';$('routes').setAttribute('aria-pressed',String(showRoutes));draw()};
 $('focus').onclick=()=>{let f=document.body.classList.toggle('fieldfocus');$('focus').textContent=f?'✕ Quitter terrain':'⛶ Terrain';$('focus').setAttribute('aria-pressed',String(f));window.scrollTo(0,0)};
-function japan(){scheme=$('scheme').value='man5';situation=$('situation').value='goal';choose(24);refreshAdvice()}
+function japan(){$('jpPair').selectedIndex=0;scheme=$('scheme').value='man5';situation=$('situation').value='goal';choose(24);refreshAdvice()}
 japan();setDefenseButton()
 </script></body></html>
