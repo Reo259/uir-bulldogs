@@ -494,7 +494,7 @@ function fromHiba(bx,by){
  let target=crowd.find(o=>!o.enemy&&o.k===who),blitz=crowd.find(o=>o.enemy&&o.label==='B')
  if(showRoutes&&target){
  oval(target.x,target.y,Math.max(38,target.z*.55),13,'#ffdf6066')
- c.strokeStyle='#ffdf60';c.lineWidth=5;c.beginPath();c.ellipse(target.x,target.y,Math.max(38,target.z*.55),13,0,2*pi);c.stroke()
+ c.strokeStyle='#ffdf60';c.lineWidth=5;c.beginPath();c.ellipse(target.x,target.y,Math.max(38,target.z*.55),13,0,0,2*pi);c.stroke()
  }
  if(showRoutes&&blitz&&sim.rush&&t<sim.at){
  c.setLineDash([13,14]);line([blitz.x,blitz.y],[540,575],'#ff7b79',6);c.setLineDash([])
